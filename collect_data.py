@@ -13,9 +13,11 @@ series = {
 
 url = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
 
-response = requests.get(url + series["Unemployment Rate"])
+allData = {}
 
-print(response.status_code)
+for name in series:
+    response = requests.get(url + series[name])
+    data = response.json()
+    allData[name] = data
 
-data = response.json()
 
