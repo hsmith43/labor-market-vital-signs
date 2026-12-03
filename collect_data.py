@@ -11,3 +11,11 @@ series = {
     "Employment Population Ratio": "LNS12300000"
 }
 
+url = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
+
+response = requests.get(url + series["Unemployment Rate"])
+
+print(response.status_code)
+
+data = response.json()
+
