@@ -77,4 +77,15 @@ for name in allData:
 
 df = pd.DataFrame(rows)
 
+# Replace missing values before converting to numeric data
+df["Value"] = df["Value"].replace("-", float("nan"))
 
+# Converting values and years to numeric data
+df["Value"] = pd.to_numeric(df["Value"])
+df["Year"] = df["Year"].astype(int)
+
+# Removing the M from each month and converting to integers
+df["Month"] = df["Month"].str.replace("M", "").astype(int)
+
+# Combining the month and year into a date
+df["Date"] = pd.to_datetime(df[["Year", "Month"]].assign(Day=1))
