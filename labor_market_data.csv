@@ -1,0 +1,171 @@
+Indicator,Year,Month,Value,Preliminary,Date
+Average Hourly Earnings,2024,1,34.47,False,2024-01-01
+Average Hourly Earnings,2024,2,34.52,False,2024-02-01
+Average Hourly Earnings,2024,3,34.65,False,2024-03-01
+Average Hourly Earnings,2024,4,34.76,False,2024-04-01
+Average Hourly Earnings,2024,5,34.89,False,2024-05-01
+Average Hourly Earnings,2024,6,35.01,False,2024-06-01
+Average Hourly Earnings,2024,7,35.08,False,2024-07-01
+Average Hourly Earnings,2024,8,35.22,False,2024-08-01
+Average Hourly Earnings,2024,9,35.34,False,2024-09-01
+Average Hourly Earnings,2024,10,35.46,False,2024-10-01
+Average Hourly Earnings,2024,11,35.6,False,2024-11-01
+Average Hourly Earnings,2024,12,35.69,False,2024-12-01
+Average Hourly Earnings,2025,1,35.84,False,2025-01-01
+Average Hourly Earnings,2025,2,35.94,False,2025-02-01
+Average Hourly Earnings,2025,3,36.11,False,2025-03-01
+Average Hourly Earnings,2025,4,36.12,False,2025-04-01
+Average Hourly Earnings,2025,5,36.28,False,2025-05-01
+Average Hourly Earnings,2025,6,36.36,False,2025-06-01
+Average Hourly Earnings,2025,7,36.47,False,2025-07-01
+Average Hourly Earnings,2025,8,36.62,False,2025-08-01
+Average Hourly Earnings,2025,9,36.7,False,2025-09-01
+Average Hourly Earnings,2025,10,36.85,False,2025-10-01
+Average Hourly Earnings,2025,11,37.0,False,2025-11-01
+Average Hourly Earnings,2025,12,37.02,False,2025-12-01
+Average Hourly Earnings,2026,1,37.15,False,2026-01-01
+Average Hourly Earnings,2026,2,37.27,False,2026-02-01
+Average Hourly Earnings,2026,3,37.35,False,2026-03-01
+Average Hourly Earnings,2026,4,37.41,False,2026-04-01
+Average Hourly Earnings,2026,5,37.49,False,2026-05-01
+Average Hourly Earnings,2026,6,37.59,False,2026-06-01
+Average Hourly Earnings,2026,7,37.64,False,2026-07-01
+Average Hourly Earnings,2026,8,37.76,False,2026-08-01
+Average Hourly Earnings,2026,9,37.86,True,2026-09-01
+Average Hourly Earnings,2026,10,38.0,True,2026-10-01
+Employment Population Ratio,2024,1,60.2,False,2024-01-01
+Employment Population Ratio,2024,2,60.2,False,2024-02-01
+Employment Population Ratio,2024,3,60.3,False,2024-03-01
+Employment Population Ratio,2024,4,60.2,False,2024-04-01
+Employment Population Ratio,2024,5,60.1,False,2024-05-01
+Employment Population Ratio,2024,6,60.0,False,2024-06-01
+Employment Population Ratio,2024,7,60.0,False,2024-07-01
+Employment Population Ratio,2024,8,60.0,False,2024-08-01
+Employment Population Ratio,2024,9,60.1,False,2024-09-01
+Employment Population Ratio,2024,10,60.0,False,2024-10-01
+Employment Population Ratio,2024,11,59.8,False,2024-11-01
+Employment Population Ratio,2024,12,59.9,False,2024-12-01
+Employment Population Ratio,2025,1,60.1,False,2025-01-01
+Employment Population Ratio,2025,2,59.9,False,2025-02-01
+Employment Population Ratio,2025,3,59.9,False,2025-03-01
+Employment Population Ratio,2025,4,60.0,False,2025-04-01
+Employment Population Ratio,2025,5,59.7,False,2025-05-01
+Employment Population Ratio,2025,6,59.7,False,2025-06-01
+Employment Population Ratio,2025,7,59.6,False,2025-07-01
+Employment Population Ratio,2025,8,59.6,False,2025-08-01
+Employment Population Ratio,2025,9,59.7,False,2025-09-01
+Employment Population Ratio,2025,10,,False,2025-10-01
+Employment Population Ratio,2025,11,59.6,False,2025-11-01
+Employment Population Ratio,2025,12,59.7,False,2025-12-01
+Employment Population Ratio,2026,1,59.4,False,2026-01-01
+Employment Population Ratio,2026,2,59.3,False,2026-02-01
+Employment Population Ratio,2026,3,59.2,False,2026-03-01
+Employment Population Ratio,2026,4,59.1,False,2026-04-01
+Employment Population Ratio,2026,5,59.2,False,2026-05-01
+Employment Population Ratio,2026,6,59.0,False,2026-06-01
+Employment Population Ratio,2026,7,58.9,False,2026-07-01
+Employment Population Ratio,2026,8,59.1,False,2026-08-01
+Employment Population Ratio,2026,9,59.2,False,2026-09-01
+Employment Population Ratio,2026,10,59.3,False,2026-10-01
+Labor Force Participation Rate,2024,1,62.5,False,2024-01-01
+Labor Force Participation Rate,2024,2,62.6,False,2024-02-01
+Labor Force Participation Rate,2024,3,62.7,False,2024-03-01
+Labor Force Participation Rate,2024,4,62.6,False,2024-04-01
+Labor Force Participation Rate,2024,5,62.6,False,2024-05-01
+Labor Force Participation Rate,2024,6,62.6,False,2024-06-01
+Labor Force Participation Rate,2024,7,62.7,False,2024-07-01
+Labor Force Participation Rate,2024,8,62.7,False,2024-08-01
+Labor Force Participation Rate,2024,9,62.7,False,2024-09-01
+Labor Force Participation Rate,2024,10,62.5,False,2024-10-01
+Labor Force Participation Rate,2024,11,62.4,False,2024-11-01
+Labor Force Participation Rate,2024,12,62.5,False,2024-12-01
+Labor Force Participation Rate,2025,1,62.6,False,2025-01-01
+Labor Force Participation Rate,2025,2,62.5,False,2025-02-01
+Labor Force Participation Rate,2025,3,62.5,False,2025-03-01
+Labor Force Participation Rate,2025,4,62.6,False,2025-04-01
+Labor Force Participation Rate,2025,5,62.4,False,2025-05-01
+Labor Force Participation Rate,2025,6,62.3,False,2025-06-01
+Labor Force Participation Rate,2025,7,62.2,False,2025-07-01
+Labor Force Participation Rate,2025,8,62.3,False,2025-08-01
+Labor Force Participation Rate,2025,9,62.5,False,2025-09-01
+Labor Force Participation Rate,2025,10,,False,2025-10-01
+Labor Force Participation Rate,2025,11,62.5,False,2025-11-01
+Labor Force Participation Rate,2025,12,62.4,False,2025-12-01
+Labor Force Participation Rate,2026,1,62.1,False,2026-01-01
+Labor Force Participation Rate,2026,2,62.0,False,2026-02-01
+Labor Force Participation Rate,2026,3,61.9,False,2026-03-01
+Labor Force Participation Rate,2026,4,61.8,False,2026-04-01
+Labor Force Participation Rate,2026,5,61.8,False,2026-05-01
+Labor Force Participation Rate,2026,6,61.5,False,2026-06-01
+Labor Force Participation Rate,2026,7,61.4,False,2026-07-01
+Labor Force Participation Rate,2026,8,61.6,False,2026-08-01
+Labor Force Participation Rate,2026,9,61.8,False,2026-09-01
+Labor Force Participation Rate,2026,10,61.9,False,2026-10-01
+Total Nonfarm Employment,2024,1,157032.0,False,2024-01-01
+Total Nonfarm Employment,2024,2,157238.0,False,2024-02-01
+Total Nonfarm Employment,2024,3,157466.0,False,2024-03-01
+Total Nonfarm Employment,2024,4,157530.0,False,2024-04-01
+Total Nonfarm Employment,2024,5,157608.0,False,2024-05-01
+Total Nonfarm Employment,2024,6,157695.0,False,2024-06-01
+Total Nonfarm Employment,2024,7,157748.0,False,2024-07-01
+Total Nonfarm Employment,2024,8,157757.0,False,2024-08-01
+Total Nonfarm Employment,2024,9,157912.0,False,2024-09-01
+Total Nonfarm Employment,2024,10,157945.0,False,2024-10-01
+Total Nonfarm Employment,2024,11,158079.0,False,2024-11-01
+Total Nonfarm Employment,2024,12,158316.0,False,2024-12-01
+Total Nonfarm Employment,2025,1,158268.0,False,2025-01-01
+Total Nonfarm Employment,2025,2,158310.0,False,2025-02-01
+Total Nonfarm Employment,2025,3,158377.0,False,2025-03-01
+Total Nonfarm Employment,2025,4,158485.0,False,2025-04-01
+Total Nonfarm Employment,2025,5,158498.0,False,2025-05-01
+Total Nonfarm Employment,2025,6,158478.0,False,2025-06-01
+Total Nonfarm Employment,2025,7,158542.0,False,2025-07-01
+Total Nonfarm Employment,2025,8,158472.0,False,2025-08-01
+Total Nonfarm Employment,2025,9,158548.0,False,2025-09-01
+Total Nonfarm Employment,2025,10,158408.0,False,2025-10-01
+Total Nonfarm Employment,2025,11,158449.0,False,2025-11-01
+Total Nonfarm Employment,2025,12,158432.0,False,2025-12-01
+Total Nonfarm Employment,2026,1,158592.0,False,2026-01-01
+Total Nonfarm Employment,2026,2,158436.0,False,2026-02-01
+Total Nonfarm Employment,2026,3,158650.0,False,2026-03-01
+Total Nonfarm Employment,2026,4,158798.0,False,2026-04-01
+Total Nonfarm Employment,2026,5,158861.0,False,2026-05-01
+Total Nonfarm Employment,2026,6,158892.0,False,2026-06-01
+Total Nonfarm Employment,2026,7,158882.0,False,2026-07-01
+Total Nonfarm Employment,2026,8,159068.0,False,2026-08-01
+Total Nonfarm Employment,2026,9,159128.0,True,2026-09-01
+Total Nonfarm Employment,2026,10,159293.0,True,2026-10-01
+Unemployment Rate,2024,1,3.7,False,2024-01-01
+Unemployment Rate,2024,2,3.9,False,2024-02-01
+Unemployment Rate,2024,3,3.9,False,2024-03-01
+Unemployment Rate,2024,4,3.9,False,2024-04-01
+Unemployment Rate,2024,5,3.9,False,2024-05-01
+Unemployment Rate,2024,6,4.1,False,2024-06-01
+Unemployment Rate,2024,7,4.2,False,2024-07-01
+Unemployment Rate,2024,8,4.2,False,2024-08-01
+Unemployment Rate,2024,9,4.1,False,2024-09-01
+Unemployment Rate,2024,10,4.1,False,2024-10-01
+Unemployment Rate,2024,11,4.2,False,2024-11-01
+Unemployment Rate,2024,12,4.1,False,2024-12-01
+Unemployment Rate,2025,1,4.0,False,2025-01-01
+Unemployment Rate,2025,2,4.2,False,2025-02-01
+Unemployment Rate,2025,3,4.2,False,2025-03-01
+Unemployment Rate,2025,4,4.2,False,2025-04-01
+Unemployment Rate,2025,5,4.3,False,2025-05-01
+Unemployment Rate,2025,6,4.1,False,2025-06-01
+Unemployment Rate,2025,7,4.3,False,2025-07-01
+Unemployment Rate,2025,8,4.3,False,2025-08-01
+Unemployment Rate,2025,9,4.4,False,2025-09-01
+Unemployment Rate,2025,10,,False,2025-10-01
+Unemployment Rate,2025,11,4.5,False,2025-11-01
+Unemployment Rate,2025,12,4.4,False,2025-12-01
+Unemployment Rate,2026,1,4.3,False,2026-01-01
+Unemployment Rate,2026,2,4.4,False,2026-02-01
+Unemployment Rate,2026,3,4.3,False,2026-03-01
+Unemployment Rate,2026,4,4.3,False,2026-04-01
+Unemployment Rate,2026,5,4.3,False,2026-05-01
+Unemployment Rate,2026,6,4.2,False,2026-06-01
+Unemployment Rate,2026,7,4.1,False,2026-07-01
+Unemployment Rate,2026,8,4.1,False,2026-08-01
+Unemployment Rate,2026,9,4.2,False,2026-09-01
+Unemployment Rate,2026,10,4.1,False,2026-10-01
