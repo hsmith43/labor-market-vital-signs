@@ -89,3 +89,37 @@ df["Month"] = df["Month"].str.replace("M", "").astype(int)
 
 # Combining the month and year into a date
 df["Date"] = pd.to_datetime(df[["Year", "Month"]].assign(Day=1))
+
+# Checking for duplicate observations
+if df.duplicated(subset=["Indicator", "Date"]).sum() > 0:
+    raise ValueError("Duplicate observations found")
+
+# Checking for missing monthly records due to gov't shutdown
+for name in series:
+    indicatorData = df[df["Indicator"] == name]
+
+    firstDate = indicatorData["Date"].min()
+    lastDate = indicatorData["Date"].max()
+
+    expectedMonths = (lastDate.year - firstDate.year) * 12 
+    expectedMonths = expectedMonths + lastDate.month - firstDate.month + 1
+
+    if len(indicatorData) != expectedMonths:
+        raise ValueError(name + " is missing monthly records")
+
+# Checking that all indicators cover the same date range
+for name in series:
+    indicatorData = df[df["Indicator"] == name]
+
+    if indicatorData["Date"].min() != df["Date"].min():
+        raise ValueError(name + " has a different start date")
+
+    if indicatorData["Date"].max() != df["Date"].max():
+        raise ValueError(name + " has a different end date")
+
+# Sorting the data by indicator and date
+df = df.sort_values(["Indicator", "Date"])
+df = df.reset_index(drop=True)
+
+# Saving the historical data to a CSV file
+df.to_csv("labor_market_data.csv", index=False)
