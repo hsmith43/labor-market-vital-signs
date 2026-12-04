@@ -26,7 +26,8 @@ parameters = {
     "registrationkey": apiKey
 }
 
-response = requests.post(url, json=parameters)
+response = requests.post(url, json=parameters, timeout=30)
+response.raise_for_status()
 data = response.json()
 
 # Stop data collection if the API request fails
@@ -40,6 +41,15 @@ for name in series:
     for result in data["Results"]["series"]:
         if result["seriesID"] == series[name]:
             allData[name] = result["data"]
+
+# Verify that all requested indicators were returned
+if len(allData) != len(series):
+    raise ValueError("One or more indicators are missing")
+
+# Verify that each indicator contains historical data
+for name in allData:
+    if len(allData[name]) == 0:
+        raise ValueError(name + " contains no historical data")
 
 # Extract the historical observations for each indicator
 rows = []
