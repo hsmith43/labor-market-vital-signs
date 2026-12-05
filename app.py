@@ -22,7 +22,7 @@ df["Date"] = pd.to_datetime(df["Date"])
 latestDate = df["Date"].max()
 
 # Filtering the data to the most recent reporting month
-latestData = df[df["Date"] == latestDate
+latestData = df[df["Date"] == latestDate]
 
 # Displaying the most recent reporting month
 st.subheader("Latest Labor Market Indicators")
