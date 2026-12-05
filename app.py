@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 
 # Formatting month-to-month changes for the dashboard
-def formatChang(change, numberFormat, unit):
+def formatChange(change, numberFormat, unit):
     if pd.isna(change):
         return "Data unavailable"
     elif change == 0:
