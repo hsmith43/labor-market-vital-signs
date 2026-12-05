@@ -1,6 +1,24 @@
 import streamlit as st
 import pandas as pd
 
+# Formatting month-to-month changes for the dashboard
+def formatChang(change, numberFormat, unit):
+    if pd.isna(change):
+        return "Data unavailable"
+    elif change == 0:
+        return "No change"
+    else:
+        return format(change, numberFormat) + unit
+
+# Determining the appropriate color for changes
+def changeColor(change, normalColor):
+    if pd.isna(change):
+        return "off"
+    elif change == 0:
+        return "off"
+    else: 
+        return normalColor
+
 # Configuring the dashboard layout
 st.set_page_config(
     page_title="The Labor Market's Vital Signs",
@@ -49,8 +67,8 @@ unemploymentChange = unemployment["Value"].iloc[0] - previousUnemployment["Value
 col1.metric(
     "Unemployment Rate",
     str(unemployment["Value"].iloc[0]) + "%",
-    delta=format(unemploymentChange, ".1f") + " pp",
-    delta_color="inverse"
+    delta=formatChange(unemploymentChange, ".1f", " pp"),
+    delta_color=changeColor(unemploymentChange, "inverse")
 )
 
 # Retrieving the latest labor force participation rate
@@ -65,8 +83,8 @@ participationChange = participation["Value"].iloc[0] - previousParticipation["Va
 col2.metric(
     "Labor Force Participation Rate",
     str(participation["Value"].iloc[0]) + "%",
-    delta=format(participationChange, ".1f") + " pp",
-    delta_color="normal"
+    delta=formatChange(participationChange, ".1f", " pp"),
+    delta_color=changeColor(participationChange, "normal")
 )
 
 # Retrieving the latest employment population ratio
@@ -81,8 +99,8 @@ employmentRatioChange = employmentRatio["Value"].iloc[0] - previousEmploymentRat
 col3.metric(
     "Employment Population Ratio",
     str(employmentRatio["Value"].iloc[0]) + "%",
-    delta=format(employmentRatioChange, ".1f") + " pp",
-    delta_color="normal"
+    delta=formatChange(employmentRatioChange, ".1f", " pp"),
+    delta_color=changeColor(employmentRatioChange, "normal")
 )
 
 # Retrieving the latest average hourly earnings
@@ -97,8 +115,8 @@ earningsChange = earnings["Value"].iloc[0] - previousEarnings["Value"].iloc[0]
 col4.metric(
     "Average Hourly Earnings",
     "$" + format(earnings["Value"].iloc[0], ".2f"),
-    delta=format(earningsChange, ".2f") + " USD",
-    delta_color="normal"
+    delta=formatChange(earningsChange, ".2f", " USD"),
+    delta_color=changeColor(earningsChange, "normal")
 )
 
 # Retrieving the latest total nonfarm employment
@@ -113,8 +131,8 @@ employmentChange = (employment["Value"].iloc[0] - previousEmployment["Value"].il
 col5.metric(
     "Total Nonfarm Employment",
     format(employment["Value"].iloc[0] / 1000, ".2f") + "M",
-    delta=format(employmentChange, ",.0f") + " jobs",
-    delta_color="normal"
+    delta=formatChange(employmentChange, ",.0f", " jobs"),
+    delta_color=changeColor(employmentChange,"normal")
 )
 
 st.dataframe(latestData)
