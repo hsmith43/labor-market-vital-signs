@@ -113,7 +113,7 @@ employmentChange = (employment["Value"].iloc[0] - previousEmployment["Value"].il
 col5.metric(
     "Total Nonfarm Employment",
     format(employment["Value"].iloc[0] / 1000, ".2f") + "M",
-    delt=format(employmentChange, ",.0f") + " jobs",
+    delta=format(employmentChange, ",.0f") + " jobs",
     delta_color="normal"
 )
 
