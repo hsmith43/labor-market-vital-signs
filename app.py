@@ -28,6 +28,11 @@ latestData = df[df["Date"] == latestDate]
 st.subheader("Latest Labor Market Indicators")
 st.write(latestDate.strftime("%B %Y"))
 
+# Retrieving the latest unemployment rate
+unemployment = latestData[latestData["Indicator"] == "Unemployment Rate"]
+
+st.metric("Unemployment Rate", str(unemployment["Value"].iloc[0]) + "%")
+
 st.dataframe(latestData)
 
 st.dataframe(df)
