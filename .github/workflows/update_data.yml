@@ -39,4 +39,4 @@ jobs:
           else
             git commit -m "Update labor market data"
             git push
-          fi.
+          fi
