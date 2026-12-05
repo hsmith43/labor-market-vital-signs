@@ -18,4 +18,16 @@ df = pd.read_csv("labor_market_data.csv")
 # Converting the Date column to datetime
 df["Date"] = pd.to_datetime(df["Date"])
 
+# Identifying the most recent reporting month
+latestDate = df["Date"].max()
+
+# Filtering the data to the most recent reporting month
+latestData = df[df["Date"] == latestDate
+
+# Displaying the most recent reporting month
+st.subheader("Latest Labor Market Indicators")
+st.write(latestDate.strftime("%B %Y))
+
+st.dataframe(latestData)
+
 st.dataframe(df)
