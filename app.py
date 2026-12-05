@@ -19,6 +19,15 @@ def changeColor(change, normalColor):
     else: 
         return normalColor
 
+# Determining whether a change arrow should be displayed
+def changeArrow(change):
+    if pd.isna(change):
+        return "off"
+    elif change == 0:
+        return "off"
+    else:
+        return "auto"
+
 # Configuring the dashboard layout
 st.set_page_config(
     page_title="The Labor Market's Vital Signs",
@@ -68,7 +77,8 @@ col1.metric(
     "Unemployment Rate",
     str(unemployment["Value"].iloc[0]) + "%",
     delta=formatChange(unemploymentChange, ".1f", " pp"),
-    delta_color=changeColor(unemploymentChange, "inverse")
+    delta_color=changeColor(unemploymentChange, "inverse"),
+    delta_arrow=changeArrow(unemploymentChange)
 )
 
 # Retrieving the latest labor force participation rate
@@ -84,7 +94,8 @@ col2.metric(
     "Labor Force Participation Rate",
     str(participation["Value"].iloc[0]) + "%",
     delta=formatChange(participationChange, ".1f", " pp"),
-    delta_color=changeColor(participationChange, "normal")
+    delta_color=changeColor(participationChange, "normal"),
+    delta_arrow=changeArrow(participationChange)
 )
 
 # Retrieving the latest employment population ratio
@@ -100,7 +111,8 @@ col3.metric(
     "Employment Population Ratio",
     str(employmentRatio["Value"].iloc[0]) + "%",
     delta=formatChange(employmentRatioChange, ".1f", " pp"),
-    delta_color=changeColor(employmentRatioChange, "normal")
+    delta_color=changeColor(employmentRatioChange, "normal"),
+    delta_arrow=changeArrow(employmentRatioChange)
 )
 
 # Retrieving the latest average hourly earnings
@@ -116,7 +128,8 @@ col4.metric(
     "Average Hourly Earnings",
     "$" + format(earnings["Value"].iloc[0], ".2f"),
     delta=formatChange(earningsChange, ".2f", " USD"),
-    delta_color=changeColor(earningsChange, "normal")
+    delta_color=changeColor(earningsChange, "normal"),
+    delta_arrow=changeArrow(earningsChange)
 )
 
 # Retrieving the latest total nonfarm employment
@@ -132,7 +145,8 @@ col5.metric(
     "Total Nonfarm Employment",
     format(employment["Value"].iloc[0] / 1000, ".2f") + "M",
     delta=formatChange(employmentChange, ",.0f", " jobs"),
-    delta_color=changeColor(employmentChange,"normal")
+    delta_color=changeColor(employmentChange,"normal"),
+    delta_arrow=changeArrow(employmentChange)
 )
 
 st.dataframe(latestData)
