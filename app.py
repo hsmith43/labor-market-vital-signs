@@ -26,7 +26,7 @@ latestData = df[df["Date"] == latestDate
 
 # Displaying the most recent reporting month
 st.subheader("Latest Labor Market Indicators")
-st.write(latestDate.strftime("%B %Y))
+st.write(latestDate.strftime("%B %Y"))
 
 st.dataframe(latestData)
 
