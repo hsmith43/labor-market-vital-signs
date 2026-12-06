@@ -158,8 +158,13 @@ unemploymentChart = px.line(
     unemploymentHistory,
     x="Date",
     y="Value",
-    title="Unemployment Rate Over Time"
+    title="Unemployment Rate Over Time",
+    labels={"Value": "Unemployment Rate (%)"},
+    markers=True
 )
+
+# Preserving gaps where historical data is unavailable (ex. 2025 Gov't shutdown)
+unemploymentChart.update_traces(connectgaps=False)
 
 st.plotly_chart(unemploymentChart)
 
