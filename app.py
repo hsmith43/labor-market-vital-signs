@@ -168,6 +168,40 @@ unemploymentChart.update_traces(connectgaps=False)
 
 st.plotly_chart(unemploymentChart)
 
+# Preparing historical labor force participation data for visualization
+participationHistory = df[df["Indicator"] == "Labor Force Participation Rate"]
+
+#Creating the historical labor force participation chart
+participationChart = px.line(
+    participationHistory,
+    x="Date",
+    y="Value",
+    title="Labor Force Participation Rate Over Time",
+    labels={"Value": "Labor Force Participation Rate (%)"},
+    markers=True
+)
+
+participationChart.update_traces(connectgapes=False)
+
+st.plotly_chart(participationChart)
+
+# Preparing historical employment population ratio data for visualization
+employmentRatioHistory = df[df["Indicator"] == "Employment Population Ratio"]
+
+#Creating the historical employment population ratio chart
+employmentRatioChart = px.line(
+    employmentRatioHistory,
+    x="Date",
+    y="Value",
+    title="Employment Population Ratio Over Time",
+    labels={"Value": "Employment Population Ratio (%)"},
+    markers=True
+)
+
+employmentRatioChart.update_traces(connectgapes=False)
+
+st.plotly_chart(employmentRatioChart)
+
 st.dataframe(latestData)
 
 st.dataframe(df)
