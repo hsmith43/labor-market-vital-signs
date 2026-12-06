@@ -1,5 +1,6 @@
 import streamlit as st
 import pandas as pd
+import plotly.express as px
 
 # Formatting month-to-month changes for the dashboard
 def formatChange(change, numberFormat, unit):
@@ -148,6 +149,19 @@ col5.metric(
     delta_color=changeColor(employmentChange,"normal"),
     delta_arrow=changeArrow(employmentChange)
 )
+
+# Preparing historical unemployment data for visualization
+unemploymentHistory = df[df["Indicator"] == "Unemployment Rate"]
+
+# Creating the historical unemployment rate chart
+unemploymentChart = px.line(
+    unemploymentHistory,
+    x="Date",
+    y="Value",
+    title="Unemployment Rate Over Time"
+)
+
+st.plotly_chart(unemploymentChart)
 
 st.dataframe(latestData)
 
