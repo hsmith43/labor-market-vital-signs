@@ -40,7 +40,7 @@ st.html("""
     <p style="text-align: center; color: #C6AA70; font-size: 12px; letter-spacing: 3px;">
         AN ECONOMIC RESEARCH DASHBOARD
     </p>
-    <h1 style="text-align: center; color: #C6AA70;">
+    <h1 style="text-align: center; color: #C6AA70; font-family: Georgia, serif;">
         The Labor Market's Vital Signs
     </h1>
     <p style="text-align: center; color: #F4EADB; font-style: italic; font-size: 16px;">
@@ -68,6 +68,15 @@ previousDate = df[df["Date"] < latestDate]["Date"].max()
 
 # Filtering the data to the previous reporting month
 previousData = df[df["Date"] == previousDate]
+
+# Customizing the background color of the metric cards
+st.html("""
+    <style>
+        [data-testid="stMetric"] {
+            background-color: #15271E;
+        }
+    </style>
+""")
 
 # Displaying the most recent reporting month
 st.subheader("The Monthly Pulse")
