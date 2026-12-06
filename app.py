@@ -202,6 +202,43 @@ employmentRatioChart.update_traces(connectgaps=False)
 
 st.plotly_chart(employmentRatioChart)
 
+# Preparing historical average hourly earnings data for visualization
+earningsHistory = df[df["Indicator"] == "Average Hourly Earnings"]
+
+# Creating the historical average hourly earnings chart
+earningsChart = px.line(
+    earningsHistory,
+    x="Date",
+    y="Value",
+    title="Average Hourly Earnings Over Time",
+    labels={"Value": "Average Hourly Earnings ($)"},
+    markers=True
+)
+
+earningsChart.update_traces(connectgaps=False)
+
+st.plotly_chart(earningsChart)
+
+# Preparing historical total nonfarm employment data for visualization
+employmentHistory = df[df["Indicator"] == "Total Nonfarm Employment"].copy()
+
+# Converting employment from thousands to millions
+employmentHistory["Value"] = employmentHistory["Value"] / 1000
+
+# Creating the historical total nonfarm employment chart
+employmentChart = px.line(
+    employmentHistory,
+    x="Date",
+    y="Value",
+    title="Total Nonfarm Employment Over Time",
+    labels={"Value": "Total Nonfarm Employment (Millions)"},
+    markers=True
+)
+
+employmentChart.update_traces(connectgaps=False)
+
+st.plotly_chart(employmentChart)
+
 st.dataframe(latestData)
 
 st.dataframe(df)
