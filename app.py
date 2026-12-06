@@ -183,7 +183,7 @@ unemploymentChart = px.line(
 # Preserving gaps where historical data is unavailable (ex. 2025 Gov't shutdown)
 unemploymentChart.update_traces(connectgaps=False)
 
-charCol1.plotly_chart(unemploymentChart)
+chartCol1.plotly_chart(unemploymentChart)
 
 # Preparing historical labor force participation data for visualization
 participationHistory = df[df["Indicator"] == "Labor Force Participation Rate"]
