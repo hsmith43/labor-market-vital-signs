@@ -193,7 +193,11 @@ unemploymentChart = px.line(
 )
 
 # Preserving gaps where historical data is unavailable (ex. 2025 Gov't shutdown)
-unemploymentChart.update_traces(connectgaps=False)
+unemploymentChart.update_traces(
+    connectgaps=False),
+    line_color="#C6AA70",
+    line_width=3
+)
 
 chartCol1.plotly_chart(unemploymentChart)
 
@@ -210,7 +214,11 @@ participationChart = px.line(
     markers=True
 )
 
-participationChart.update_traces(connectgaps=False)
+participationChart.update_traces(
+    connectgaps=False,
+    line_color="#91B39A",
+    line_width=3
+)
 
 chartCol2.plotly_chart(participationChart)
 
@@ -227,7 +235,11 @@ employmentRatioChart = px.line(
     markers=True
 )
 
-employmentRatioChart.update_traces(connectgaps=False)
+employmentRatioChart.update_traces(
+    connectgaps=False,
+    line_color="#B8A0C9",
+    line_width=3
+)
 
 chartCol1.plotly_chart(employmentRatioChart)
 
@@ -244,7 +256,11 @@ earningsChart = px.line(
     markers=True
 )
 
-earningsChart.update_traces(connectgaps=False)
+earningsChart.update_traces(
+    connectgaps=False,
+    line_color="#D3A078",
+    line_width=3
+)
 
 st.plotly_chart(earningsChart)
 
@@ -264,7 +280,11 @@ employmentChart = px.line(
     markers=True
 )
 
-employmentChart.update_traces(connectgaps=False)
+employmentChart.update_traces(
+    connectgaps=False,
+    line_color="#CE8D96",
+    line_width=3
+)
 
 chartCol2.plotly_chart(employmentChart)
 
