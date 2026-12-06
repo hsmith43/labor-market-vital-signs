@@ -1,7 +1,10 @@
 [theme]
 base = "dark"
 primaryColor = "#C6AA70"
-backgroundColor = "#172C25"
-secondaryBackgroundColor = "#223C32"
+backgroundColor = "#081710"
+secondaryBackgroundColor = "#1B3026"
 textColor = "#F4EADB"
-font = "serif"
+font = "sans-serif"
+headingFont = "serif"
+borderColor = "#C6AA70"
+baseRadius = "large"
