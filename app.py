@@ -181,7 +181,7 @@ participationChart = px.line(
     markers=True
 )
 
-participationChart.update_traces(connectgapes=False)
+participationChart.update_traces(connectgaps=False)
 
 st.plotly_chart(participationChart)
 
@@ -198,7 +198,7 @@ employmentRatioChart = px.line(
     markers=True
 )
 
-employmentRatioChart.update_traces(connectgapes=False)
+employmentRatioChart.update_traces(connectgaps=False)
 
 st.plotly_chart(employmentRatioChart)
 
