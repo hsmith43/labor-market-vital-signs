@@ -194,7 +194,7 @@ unemploymentChart = px.line(
 
 # Preserving gaps where historical data is unavailable (ex. 2025 Gov't shutdown)
 unemploymentChart.update_traces(
-    connectgaps=False),
+    connectgaps=False,
     line_color="#C6AA70",
     line_width=3
 )
