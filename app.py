@@ -69,11 +69,14 @@ previousDate = df[df["Date"] < latestDate]["Date"].max()
 # Filtering the data to the previous reporting month
 previousData = df[df["Date"] == previousDate]
 
-# Customizing the background color of the metric cards
+# Customizing the metric card backgrounds and caption colors
 st.html("""
     <style>
         [data-testid="stMetric"] {
             background-color: #15271E;
+        }
+        [data-testid="stCaptionContainer"] p {
+            color: #B8B8A6;
         }
     </style>
 """)
@@ -219,7 +222,8 @@ unemploymentChart.update_traces(
     line_width=3
 )
 
-chartCol1.plotly_chart(unemploymentChart)
+with chartCol1.container(border=True):
+    st.plotly_chart(unemploymentChart)
 
 # Preparing historical labor force participation data for visualization
 participationHistory = df[df["Indicator"] == "Labor Force Participation Rate"]
@@ -240,7 +244,8 @@ participationChart.update_traces(
     line_width=3
 )
 
-chartCol2.plotly_chart(participationChart)
+with chartCol2.container(border=True):
+    st.plotly_chart(participationChart)
 
 # Preparing historical employment population ratio data for visualization
 employmentRatioHistory = df[df["Indicator"] == "Employment Population Ratio"]
@@ -261,7 +266,8 @@ employmentRatioChart.update_traces(
     line_width=3
 )
 
-chartCol1.plotly_chart(employmentRatioChart)
+with chartCol1.container(border=True):
+    st.plotly_chart(employmentRatioChart)
 
 # Preparing historical average hourly earnings data for visualization
 earningsHistory = df[df["Indicator"] == "Average Hourly Earnings"]
@@ -282,7 +288,8 @@ earningsChart.update_traces(
     line_width=3
 )
 
-st.plotly_chart(earningsChart)
+with st.container(border=True):
+    st.plotly_chart(earningsChart)
 
 # Preparing historical total nonfarm employment data for visualization
 employmentHistory = df[df["Indicator"] == "Total Nonfarm Employment"].copy()
@@ -306,7 +313,8 @@ employmentChart.update_traces(
     line_width=3
 )
 
-chartCol2.plotly_chart(employmentChart)
+with chartCol2.container(border=True):
+    st.plotly_chart(employmentChart)
 
 st.divider()
 
