@@ -150,6 +150,20 @@ col5.metric(
     delta_arrow=changeArrow(employmentChange)
 )
 
+# Explaining the month-to-month indicator changes
+st.caption("Changes reflect the difference from the previous reporting month. pp = percentage points.")
+
+# Explaining preliminary data and potential revisions
+st.caption("Preliminary figures are subject to revision by the Bureau of Labor Statistics,")
+
+# Introducing the historical trends section
+st.subheader("Historical Labor Market Trends")
+
+st.write("Explore how the five key labor market indicators have changed over time.")
+
+# Explaining the missing historical observations gap
+st.caption("October 2025 household survey data is unavailable due to the federal government shutdown. Missing observations are intentionally displayed as gaps.")
+
 # Preparing historical unemployment data for visualization
 unemploymentHistory = df[df["Indicator"] == "Unemployment Rate"]
 
@@ -239,6 +253,6 @@ employmentChart.update_traces(connectgaps=False)
 
 st.plotly_chart(employmentChart)
 
-st.dataframe(latestData)
-
-st.dataframe(df)
+# Providing access to the underlying labor market data
+with st.expander("Explore the Raw Data"):
+    st.dataframe(df)
