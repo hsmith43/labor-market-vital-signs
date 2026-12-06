@@ -35,10 +35,21 @@ st.set_page_config(
     layout="wide"
 )
 
-# Dashboard title and introduction
-st.title("The Labor Market's Vital Signs")
-
-st.write("An interactive health check of the U.S. labor market using Bureau of Labor Statistics data.")
+# Creating a custom dashboard title using HTML and CSS
+st.html("""
+    <p style="text-align: center; color: #C6AA70; font-size: 12px; letter-spacing: 3px;">
+        AN ECONOMIC RESEARCH DASHBOARD
+    </p>
+    <h1 style="text-align: center; color: #C6AA70;">
+        The Labor Market's Vital Signs
+    </h1>
+    <p style="text-align: center; color: #F4EADB; font-style: italic; font-size: 16px;">
+        An interactive health check of the U.S. labor market using Bureau of Labor Statistics data.
+    </p>
+    <p style="text-align: center; color: #C6AA70;">
+        ────────── ◆ ──────────
+    </p>
+""")
 
 # Loading the historical market data
 df = pd.read_csv("labor_market_data.csv")
