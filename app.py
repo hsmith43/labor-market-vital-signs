@@ -81,7 +81,8 @@ col1.metric(
     delta=formatChange(unemploymentChange, ".1f", " pp"),
     delta_color=changeColor(unemploymentChange, "inverse"),
     delta_arrow=changeArrow(unemploymentChange),
-    border=True
+    border=True,
+    help="The percentage of people in the labor force who are not working but are actively looking for work or waiting to return from a temporary layoff."
 )
 
 # Retrieving the latest labor force participation rate
@@ -99,7 +100,8 @@ col2.metric(
     delta=formatChange(participationChange, ".1f", " pp"),
     delta_color=changeColor(participationChange, "normal"),
     delta_arrow=changeArrow(participationChange),
-    border=True
+    border=True,
+    help="The percentage of eligible people age 16 and older who are participating in the workforce by either working or looking for work."
 )
 
 # Retrieving the latest employment population ratio
@@ -117,7 +119,8 @@ col3.metric(
     delta=formatChange(employmentRatioChange, ".1f", " pp"),
     delta_color=changeColor(employmentRatioChange, "normal"),
     delta_arrow=changeArrow(employmentRatioChange),
-    border=True
+    border=True,
+    help="The percentage of eligible people age 16 or older who are currently employed."
 )
 
 # Retrieving the latest average hourly earnings
@@ -135,7 +138,8 @@ col4.metric(
     delta=formatChange(earningsChange, ".2f", " USD"),
     delta_color=changeColor(earningsChange, "normal"),
     delta_arrow=changeArrow(earningsChange),
-    border=True
+    border=True,
+    help="The average amount earned per hour by employees in the private sector, before taxes and deductions."
 )
 
 # Retrieving the latest total nonfarm employment
@@ -153,7 +157,8 @@ col5.metric(
     delta=formatChange(employmentChange, ",.0f", " jobs"),
     delta_color=changeColor(employmentChange,"normal"),
     delta_arrow=changeArrow(employmentChange),
-    border=True
+    border=True,
+    help="The total number of payroll jobs across most U.S. industries, excluding farm workers and certain other groups."
 )
 
 # Explaining the month-to-month indicator changes
