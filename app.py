@@ -62,7 +62,7 @@ previousData = df[df["Date"] == previousDate]
 st.subheader("Latest Labor Market Indicators")
 st.write(latestDate.strftime("%B %Y"))
 
-#Creating five columns for the labor market indicators
+# Creating five columns for the labor market indicators
 col1, col2, col3, col4, col5 = st.columns(5)
 
 # Retrieving the latest unemployment rate
@@ -164,6 +164,9 @@ st.write("Explore how the five key labor market indicators have changed over tim
 # Explaining the missing historical observations gap
 st.caption("October 2025 household survey data is unavailable due to the federal government shutdown. Missing observations are intentionally displayed as gaps.")
 
+# Creating columns for the historical visualizations
+chartCol1, chartCol2 = st.columns(2)
+
 # Preparing historical unemployment data for visualization
 unemploymentHistory = df[df["Indicator"] == "Unemployment Rate"]
 
@@ -180,7 +183,7 @@ unemploymentChart = px.line(
 # Preserving gaps where historical data is unavailable (ex. 2025 Gov't shutdown)
 unemploymentChart.update_traces(connectgaps=False)
 
-st.plotly_chart(unemploymentChart)
+charCol1.plotly_chart(unemploymentChart)
 
 # Preparing historical labor force participation data for visualization
 participationHistory = df[df["Indicator"] == "Labor Force Participation Rate"]
@@ -197,7 +200,7 @@ participationChart = px.line(
 
 participationChart.update_traces(connectgaps=False)
 
-st.plotly_chart(participationChart)
+chartCol2.plotly_chart(participationChart)
 
 # Preparing historical employment population ratio data for visualization
 employmentRatioHistory = df[df["Indicator"] == "Employment Population Ratio"]
@@ -214,7 +217,7 @@ employmentRatioChart = px.line(
 
 employmentRatioChart.update_traces(connectgaps=False)
 
-st.plotly_chart(employmentRatioChart)
+chartCol1.plotly_chart(employmentRatioChart)
 
 # Preparing historical average hourly earnings data for visualization
 earningsHistory = df[df["Indicator"] == "Average Hourly Earnings"]
@@ -251,7 +254,7 @@ employmentChart = px.line(
 
 employmentChart.update_traces(connectgaps=False)
 
-st.plotly_chart(employmentChart)
+chartCol2.plotly_chart(employmentChart)
 
 # Providing access to the underlying labor market data
 with st.expander("Explore the Raw Data"):
