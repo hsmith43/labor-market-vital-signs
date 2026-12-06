@@ -59,7 +59,8 @@ previousDate = df[df["Date"] < latestDate]["Date"].max()
 previousData = df[df["Date"] == previousDate]
 
 # Displaying the most recent reporting month
-st.subheader("Latest Labor Market Indicators")
+st.subheader("The Monthly Pulse")
+st.write("A snapshot of the latest labor market indicators and how they have changed since the previous reporting month.")
 st.write(latestDate.strftime("%B %Y"))
 
 # Creating five columns for the labor market indicators
@@ -79,7 +80,8 @@ col1.metric(
     str(unemployment["Value"].iloc[0]) + "%",
     delta=formatChange(unemploymentChange, ".1f", " pp"),
     delta_color=changeColor(unemploymentChange, "inverse"),
-    delta_arrow=changeArrow(unemploymentChange)
+    delta_arrow=changeArrow(unemploymentChange),
+    border=True
 )
 
 # Retrieving the latest labor force participation rate
@@ -96,7 +98,8 @@ col2.metric(
     str(participation["Value"].iloc[0]) + "%",
     delta=formatChange(participationChange, ".1f", " pp"),
     delta_color=changeColor(participationChange, "normal"),
-    delta_arrow=changeArrow(participationChange)
+    delta_arrow=changeArrow(participationChange),
+    border=True
 )
 
 # Retrieving the latest employment population ratio
@@ -113,7 +116,8 @@ col3.metric(
     str(employmentRatio["Value"].iloc[0]) + "%",
     delta=formatChange(employmentRatioChange, ".1f", " pp"),
     delta_color=changeColor(employmentRatioChange, "normal"),
-    delta_arrow=changeArrow(employmentRatioChange)
+    delta_arrow=changeArrow(employmentRatioChange),
+    border=True
 )
 
 # Retrieving the latest average hourly earnings
@@ -130,7 +134,8 @@ col4.metric(
     "$" + format(earnings["Value"].iloc[0], ".2f"),
     delta=formatChange(earningsChange, ".2f", " USD"),
     delta_color=changeColor(earningsChange, "normal"),
-    delta_arrow=changeArrow(earningsChange)
+    delta_arrow=changeArrow(earningsChange),
+    border=True
 )
 
 # Retrieving the latest total nonfarm employment
@@ -147,7 +152,8 @@ col5.metric(
     format(employment["Value"].iloc[0] / 1000, ".2f") + "M",
     delta=formatChange(employmentChange, ",.0f", " jobs"),
     delta_color=changeColor(employmentChange,"normal"),
-    delta_arrow=changeArrow(employmentChange)
+    delta_arrow=changeArrow(employmentChange),
+    border=True
 )
 
 # Explaining the month-to-month indicator changes
@@ -156,9 +162,10 @@ st.caption("Changes reflect the difference from the previous reporting month. pp
 # Explaining preliminary data and potential revisions
 st.caption("Preliminary figures are subject to revision by the Bureau of Labor Statistics.")
 
-# Introducing the historical trends section
-st.subheader("Historical Labor Market Trends")
+st.divider()
 
+# Introducing the historical trends section
+st.subheader("The Historical Record")
 st.write("Explore how the five key labor market indicators have changed over time.")
 
 # Explaining the missing historical observations gap
@@ -256,6 +263,8 @@ employmentChart.update_traces(connectgaps=False)
 
 chartCol2.plotly_chart(employmentChart)
 
+st.divider()
+
 # Providing access to the underlying labor market data
-with st.expander("Explore the Raw Data"):
+with st.expander("The Archives - Explore the Raw Data"):
     st.dataframe(df)
