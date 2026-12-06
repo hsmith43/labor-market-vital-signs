@@ -273,3 +273,18 @@ st.divider()
 # Providing access to the underlying labor market data
 with st.expander("The Archives - Explore the Raw Data"):
     st.dataframe(df)
+
+# Providing information about the data source
+st.divider()
+st.subheader("The Footnotes")
+st.write("All labor market data displayed in this dashboard comes from the U.S. Bureau of Labor Statistics (BLS).")
+st.write("The data is collected through the BLS Public Data API and updated monthly through an automated process.")
+
+# Providing links to the original data source
+st.markdown("[U.S. Bureau of Labor Statistics](https://www.bls.gov/)")
+st.markdown("[BLS Public Data API](https://www.bls.gov/developers/)")
+
+# Explaining important considerations when interpreting the data
+st.write("All five labor market indicators are seasonally adjusted to account for recurring seasonal patterns.")
+st.write("Historical and preliminary figures may change as the BLS releases revised data.")
+st.write("Average hourly earnings are not adjusted for inflation.")
