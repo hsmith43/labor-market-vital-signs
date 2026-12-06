@@ -154,7 +154,7 @@ col5.metric(
 st.caption("Changes reflect the difference from the previous reporting month. pp = percentage points.")
 
 # Explaining preliminary data and potential revisions
-st.caption("Preliminary figures are subject to revision by the Bureau of Labor Statistics,")
+st.caption("Preliminary figures are subject to revision by the Bureau of Labor Statistics.")
 
 # Introducing the historical trends section
 st.subheader("Historical Labor Market Trends")
