@@ -76,7 +76,7 @@ st.html("""
             background-color: #15271E;
         }
         [data-testid="stCaptionContainer"] p {
-            color: #B8B8A6;
+            color: #B8B8A6 !important;
         }
     </style>
 """)
@@ -195,6 +195,15 @@ st.divider()
 # Introducing the historical trends section
 st.subheader("The Historical Record")
 st.write("Explore how the five key labor market indicators have changed over time.")
+
+# Providing instructions for interacting with the historical charts
+with st.container(border=True):
+    st.markdown("**Exploring the Historical Record**")
+    st.write("These charts are interactive! Hover over a chart to reveal its toolbar in the upper-right corner.")
+    st.write("Hover over individual data points to view their details.")
+    st.write("Use the toolbar to zoom, pan, adjust the chart view, or download an image of the chart.")
+    st.write("Hover over any toolbar button to learn what it does.")
+    st.write("Double-click the chart to reset your view.")
 
 # Explaining the missing historical observations gap
 st.caption("October 2025 household survey data is unavailable due to the federal government shutdown. Missing observations are intentionally displayed as gaps.")
