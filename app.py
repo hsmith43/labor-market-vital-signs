@@ -75,8 +75,11 @@ st.html("""
         [data-testid="stMetric"] {
             background-color: #15271E;
         }
+        [data-testid="stCaptionContainer"] {
+            opacity: 1;
+        }
         [data-testid="stCaptionContainer"] p {
-            color: #B8B8A6 !important;
+            color: #B8B8A6;
         }
     </style>
 """)
@@ -197,14 +200,16 @@ st.subheader("The Historical Record")
 st.write("Explore how the five key labor market indicators have changed over time.")
 
 # Providing instructions for interacting with the historical charts
-with st.container(border=True):
-    st.markdown("**Exploring the Historical Record**")
-    st.write("These charts are interactive! Hover over a chart to reveal its toolbar in the upper-right corner.")
-    st.write("Hover over individual data points to view their details.")
-    st.write("Use the toolbar to zoom, pan, adjust the chart view, or download an image of the chart.")
-    st.write("Hover over any toolbar button to learn what it does.")
-    st.write("Double-click the chart to reset your view.")
-
+st.html("""
+    <div style="border-left: 2px solid #C6AA70; padding-left: 16px;">
+        <p style="color: #C6AA70; font-weight: bold;">
+            A Note to the Curious Reader
+        </p>
+        <p style="color: #F4EADB; font-style: italic;">
+            The historical record is yours to explore. Hover over individual data points for a closer look, or hover over any chart to reveal its toolbar in the upper-right corner. Here, you can zoom, pan, reset your view, and download the chart.
+        </p>
+    </div>
+""")  
 # Explaining the missing historical observations gap
 st.caption("October 2025 household survey data is unavailable due to the federal government shutdown. Missing observations are intentionally displayed as gaps.")
 
