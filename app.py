@@ -68,6 +68,12 @@ industryData["Indicator"] = industryData["Indicator"].replace(
     "Total Private", "Total Private Sector"
 )
 
+# Loading the historical inflation data
+inflationData = pd.read_csv("inflation_data.csv")
+
+# Converting the inflation data column to datetime
+inflationData["Date"] = pd.to_datetime(inflationData["Date"])
+
 # Identifying the most recent reporting month
 latestDate = df["Date"].max()
 
@@ -389,6 +395,48 @@ with st.container(border=True):
 st.caption("Reporting dates may vary by industry. Hover over individual data points to view the corresponding reporting month.")
 st.caption("Industry categories may overlap. Food Services and Drinking Places is part of Leisure and Hospitality.")
 st.caption("Average hourly earnings represent industry-level averages, not individual wages, and are not adjusted for inflation.")
+
+st.divider()
+
+# Introducing the earnings and inflation comparison
+st.subheader("The Price of Progress")
+st.write("Explore whether growth in average hourly earnings has kept pace with rising consumer prices.")
+st.write("An increase in earnings does not necessarily mean an increase in purchasing power if the cost of goods and services is also rising.")
+
+# Preparing average hourly earnings for the inflation comparison
+comparisonEarnings = df[df["Indicator"] == "Average Hourly Earnings"].copy()
+comparisonInflation = inflationData.copy()
+
+# Identifying the latest shared reporting month
+earningsEndDate = comparisonEarnings["Date"].max()
+inflationEndDate = comparisonInflation["Date"].max()
+
+if earningsEndDate < inflationEndDate:
+    comparisonEndDate = earningsEndDate
+else:
+    comparisonEndDate = inflationEndDate
+
+# Restricting both datasets to the same reporting period
+comparisonEarnings = comparisonEarnings[comparisonEarnings["Date"] <= comparisonEndDate]
+comparisonInflation = comparisonInflation[comparisonInflation["Date"] <= comparisonEndDate]
+
+# Identifying the January 2024 baseline values
+earningsBaseline = comparisonEarnings["Value"].iloc[0]
+inflationBaseline = comparisonInflation["Value"].iloc[0]
+
+# Rebasing earnings and consumer prices to a common starting value of 100
+comparisonEarnings["Indexed Value"] = (comparisonEarnings["Value"] / earningsBaseline) * 100
+comparisonInflation["Indexed Value"] = (comparisonInflation["Value" / inflationBaseline) * 100
+
+# Clarifying the indicator labels for the comparison chart
+comparisonEarnings["Indicator"] = "Hourly Earnings"
+comparisonInflation["Indicator"] = "Consumer Prices"
+
+# Combining the indexed earnings and inflation data
+comparisonData = pd.concat(
+    [comparisonEarnings, comparisonInflation],
+    axis=0
+).reset_index(drop=True)
 
 st.divider()
 
