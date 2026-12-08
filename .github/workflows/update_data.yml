@@ -28,11 +28,21 @@ jobs:
           BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
         run: python collect_data.py
 
+      - name: Collect industry earnings data
+        env:
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+        run: python collect_industry_data.py
+
+      - name: Collect inflation data
+        env:
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+        run: python collect_inflation_data.py
+
       - name: Save updated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add labor_market_data.csv
+          git add labor_market_data.csv industry_earnings_data.csv inflation_data.csv
 
           if git diff --cached --quiet; then
             echo "No data changes to commit."
