@@ -57,6 +57,17 @@ df = pd.read_csv("labor_market_data.csv")
 # Converting the Date column to datetime
 df["Date"] = pd.to_datetime(df["Date"])
 
+# Loading the historical industry earnings data
+industryData = pd.read_csv("industry_earnings_data.csv")
+
+# Converting the industry earnings Date column to datetime
+industryData["Date"] = pd.to_datetime(industryData["Date"])
+
+# Clarifying the private-sector benchmark label for clarity
+industryData["Indicator"] = industryData["Indicator"].replace(
+    "Total Private", "Total Private Sector"
+)
+
 # Identifying the most recent reporting month
 latestDate = df["Date"].max()
 
@@ -332,10 +343,56 @@ with chartCol2.container(border=True):
 
 st.divider()
 
+# Introducing the industry earnings comparison
+st.subheader("Not All Paychecks Are Created Equal")
+st.write("Explore how average hourly earnings differ across selected industries and compare them with the overall private-sector average.")
+st.write("While the national private-sector average provides a broad overview of earnings, it does not necessarily reflect the experience of workers in individual industries.")
+
+# Creating the historical industry earnings comparison chart
+industryChart = px.line(
+    industryData,
+    x="Date",
+    y="Value",
+    color="Indicator",
+    color_discrete_map={
+        "Total Private Sector": "#C6AA70",
+        "Financial Activities": "#B8A0C9",
+        "Professional and Business Services": "#91B39A",
+        "Manufacturing": "#D3A078",
+        "Retail Trade": "#8EACCA",
+        "Leisure and Hospitality": "#CE8D96",
+        "Food Services and Drinking Places": "#E0D6BA"
+    },
+    title="Average Hourly Earnings by Industry",
+    labels={
+        "Value": "Average Hourly Earnings ($)",
+        "Indicator": "Industry"
+    },
+    markers=True
+)
+
+# Emphasizing the overall private-sector earnings benchmark
+industryChart.update_traces(
+    line_dash="dash",
+    line_width=4,
+    selector={"name": "Total Private Sector"}
+)
+
+# Displaying the industry earnings chart
+with st.container(border=True):
+    st.plotly_chart(industryChart)
+
+# Explaining considerations when comparing industry earnings
+st.caption("Reporting dates may vary by industry. Hover over individual data points to view the corresponding reporting month.")
+st.caption("Industry categories may overlap. Food Services and Drinking Places is part of Leisure and Hospitality.")
+st.caption("Average hourly earnings represent industry-level averages, not individual wages, and are not adjusted for inflation.")
+
+st.divider()
+
 # Providing access to the underlying labor market data
 with st.expander("The Archives - Explore the Raw Data"):
     st.dataframe(df)
-
+    
 # Introducing The Footnotes
 st.divider()
 
