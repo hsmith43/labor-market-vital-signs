@@ -336,17 +336,59 @@ st.divider()
 with st.expander("The Archives - Explore the Raw Data"):
     st.dataframe(df)
 
-# Providing information about the data source
+# Introducing The Footnotes
 st.divider()
-st.subheader("The Footnotes")
-st.write("All labor market data displayed in this dashboard comes from the U.S. Bureau of Labor Statistics (BLS).")
-st.write("The data is collected through the BLS Public Data API and updated monthly through an automated process.")
 
-# Providing links to the original data source
-st.markdown("[U.S. Bureau of Labor Statistics](https://www.bls.gov/)")
-st.markdown("[BLS Public Data API](https://www.bls.gov/developers/)")
+st.html("""
+    <h2 style="text-align: center; color: #C6AA70; font-family: Georgia, serif;">
+        The Footnotes
+    </h2>
+    <p style="text-align: center; color: #B8B8A6; font-style: italic;">
+        A few considerations for the discerning reader.
+    </p>
+""")
+
+# Organizing the footnotes into two columns
+footnoteCol1, footnoteCol2 = st.columns(2)
+
+# Explaining the data sources and collection process
+with footnoteCol1:
+    st.html("""
+        <h4 style="color: #C6AA70;">Sources &amp; Methodology</h4>
+        <p style="color: #B8B8A6;">
+            <strong>01. Data provenance.</strong> All labor market data is sourced from the U.S. Bureau of Labor Statistics.
+        </p>
+        <p style="color: #B8B8A6;">
+            <strong>02. Data collection.</strong> Data is collected through the BLS Public Data API and updated monthly through an automated process.
+        </p>
+    """)
 
 # Explaining important considerations when interpreting the data
-st.write("All five labor market indicators are seasonally adjusted to account for recurring seasonal patterns.")
-st.write("Historical and preliminary figures may change as the BLS releases revised data.")
-st.write("Average hourly earnings are not adjusted for inflation.")
+with footnoteCol2:
+    st.html("""
+        <div style="border-left: 1px solid #C6AA70; padding-left: 16px;">
+            <h4 style="color: #C6AA70;">Interpretive Notes</h4>
+            <p style="color: #B8B8A6;">
+                <strong>03. Seasonal adjustments.</strong> All five indicators are adjusted to account for recurring seasonal patterns.
+            </p>
+            <p style="color: #B8B8A6;">
+                <strong>04. Data revisions.</strong> Historical and preliminary figures are subject to revision.
+            </p>
+            <p style="color: #B8B8A6;">
+                <strong>05. Nominal earnings.</strong> Average hourly earnings are not adjusted for inflation.
+            </p>
+        </div>
+    """)
+
+# Providing links to the original data sources
+st.html("""
+    <div style="text-align: center; border-top: 1px solid #C6AA70; padding-top: 16px;">
+        <a href="https://www.bls.gov/" target="_blank" style="color: #C6AA70; text-decoration: underline;">
+            Bureau of Labor Statistics
+        </a>
+        <span style="color: #C6AA70; padding: 0 12px;">◆</span>
+        <a href="https://www.bls.gov/developers/" target="_blank" style="color: #C6AA70; text-decoration: underline;">
+            BLS Public Data API
+        </a>
+    </div>
+""")
