@@ -348,6 +348,9 @@ st.subheader("Not All Paychecks Are Created Equal")
 st.write("Explore how average hourly earnings differ across selected industries and compare them with the overall private-sector average.")
 st.write("While the national private-sector average provides a broad overview of earnings, it does not necessarily reflect the experience of workers in individual industries.")
 
+# Explaining how to interact with the chart legend
+st.caption("Customize your comparison by clicking an industry in the legend to hide or restore its data. Double-click an industry to isolate it, and double-click again to restore all industries.")
+
 # Creating the historical industry earnings comparison chart
 industryChart = px.line(
     industryData,
