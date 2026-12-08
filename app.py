@@ -426,7 +426,7 @@ inflationBaseline = comparisonInflation["Value"].iloc[0]
 
 # Rebasing earnings and consumer prices to a common starting value of 100
 comparisonEarnings["Indexed Value"] = (comparisonEarnings["Value"] / earningsBaseline) * 100
-comparisonInflation["Indexed Value"] = (comparisonInflation["Value" / inflationBaseline) * 100
+comparisonInflation["Indexed Value"] = (comparisonInflation["Value"] / inflationBaseline) * 100
 
 # Clarifying the indicator labels for the comparison chart
 comparisonEarnings["Indicator"] = "Hourly Earnings"
