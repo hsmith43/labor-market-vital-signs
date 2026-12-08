@@ -29,6 +29,13 @@ def changeArrow(change):
     else:
         return "auto"
 
+# Formatting metric values when data may be unavailable
+def formatValue(value, numberFormat, prefix, suffix):
+    if pd.isna(value):
+        return "Data unavailable"
+    else:
+        return prefix + format(value, numberFormat) + suffix
+
 # Configuring the dashboard layout
 st.set_page_config(
     page_title="The Labor Market's Vital Signs",
@@ -120,7 +127,7 @@ unemploymentChange = unemployment["Value"].iloc[0] - previousUnemployment["Value
 
 col1.metric(
     "Unemployment Rate",
-    str(unemployment["Value"].iloc[0]) + "%",
+    formatValue(unemployment["Value"].iloc[0], ".1f", "", "%"),
     delta=formatChange(unemploymentChange, ".1f", " pp"),
     delta_color=changeColor(unemploymentChange, "inverse"),
     delta_arrow=changeArrow(unemploymentChange),
@@ -139,7 +146,7 @@ participationChange = participation["Value"].iloc[0] - previousParticipation["Va
 
 col2.metric(
     "Labor Force Participation Rate",
-    str(participation["Value"].iloc[0]) + "%",
+    formatValue(participation["Value"].iloc[0], ".1f", "", "%"),
     delta=formatChange(participationChange, ".1f", " pp"),
     delta_color=changeColor(participationChange, "normal"),
     delta_arrow=changeArrow(participationChange),
@@ -158,7 +165,7 @@ employmentRatioChange = employmentRatio["Value"].iloc[0] - previousEmploymentRat
 
 col3.metric(
     "Employment Population Ratio",
-    str(employmentRatio["Value"].iloc[0]) + "%",
+    formatValue(employmentRatio["Value"].iloc[0], ".1f", "", "%"),
     delta=formatChange(employmentRatioChange, ".1f", " pp"),
     delta_color=changeColor(employmentRatioChange, "normal"),
     delta_arrow=changeArrow(employmentRatioChange),
@@ -177,7 +184,7 @@ earningsChange = earnings["Value"].iloc[0] - previousEarnings["Value"].iloc[0]
 
 col4.metric(
     "Average Hourly Earnings",
-    "$" + format(earnings["Value"].iloc[0], ".2f"),
+    formatValue(earnings["Value"].iloc[0], ".2f", "$", ""),
     delta=formatChange(earningsChange, ".2f", " USD"),
     delta_color=changeColor(earningsChange, "normal"),
     delta_arrow=changeArrow(earningsChange),
@@ -196,7 +203,7 @@ employmentChange = (employment["Value"].iloc[0] - previousEmployment["Value"].il
 
 col5.metric(
     "Total Nonfarm Employment",
-    format(employment["Value"].iloc[0] / 1000, ".2f") + "M",
+    formatValue(employment["Value"].iloc[0] / 1000, ".2f", "", "M"),
     delta=formatChange(employmentChange, ",.0f", " jobs"),
     delta_color=changeColor(employmentChange,"normal"),
     delta_arrow=changeArrow(employmentChange),
@@ -446,7 +453,7 @@ comparisonChart = px.line(
     color="Indicator",
     color_discrete_map={
         "Hourly Earnings": "#D3A078",
-        "Consumer Prices": "#C6AA70"
+        "Consumer Prices": "#8EACCA"
     },
     title="Hourly Earnings vs. Consumer Prices",
     labels={
