@@ -63,7 +63,7 @@ industryData = pd.read_csv("industry_earnings_data.csv")
 # Converting the industry earnings Date column to datetime
 industryData["Date"] = pd.to_datetime(industryData["Date"])
 
-# Clarifying the private-sector benchmark label for clarity
+# Clarifying the private-sector benchmark label
 industryData["Indicator"] = industryData["Indicator"].replace(
     "Total Private", "Total Private Sector"
 )
@@ -71,7 +71,7 @@ industryData["Indicator"] = industryData["Indicator"].replace(
 # Loading the historical inflation data
 inflationData = pd.read_csv("inflation_data.csv")
 
-# Converting the inflation data column to datetime
+# Converting the inflation date column to datetime
 inflationData["Date"] = pd.to_datetime(inflationData["Date"])
 
 # Identifying the most recent reporting month
@@ -421,8 +421,8 @@ comparisonEarnings = comparisonEarnings[comparisonEarnings["Date"] <= comparison
 comparisonInflation = comparisonInflation[comparisonInflation["Date"] <= comparisonEndDate]
 
 # Identifying the January 2024 baseline values
-earningsBaseline = comparisonEarnings["Value"].iloc[0]
-inflationBaseline = comparisonInflation["Value"].iloc[0]
+earningsBaseline = comparisonEarnings[comparisonEarnings["Date"] == "2024-01-01"]["Value"].iloc[0]
+inflationBaseline = comparisonInflation[comparisonInflation["Date"] == "2024-01-01"]["Value"].iloc[0]
 
 # Rebasing earnings and consumer prices to a common starting value of 100
 comparisonEarnings["Indexed Value"] = (comparisonEarnings["Value"] / earningsBaseline) * 100
@@ -437,6 +437,41 @@ comparisonData = pd.concat(
     [comparisonEarnings, comparisonInflation],
     axis=0
 ).reset_index(drop=True)
+
+# Creating the historical earnings and inflation comparison chart
+comparisonChart = px.line(
+    comparisonData,
+    x="Date",
+    y="Indexed Value",
+    color="Indicator",
+    color_discrete_map={
+        "Hourly Earnings": "#D3A078",
+        "Consumer Prices": "#C6AA70"
+    },
+    title="Hourly Earnings vs. Consumer Prices",
+    labels={
+        "Indexed Value": "Index (January 2024 = 100)",
+        "Indicator": "Indicator"
+    },
+    markers=True
+)
+
+# Preserving gaps where historical data is unavailable
+comparisonChart.update_traces(
+    connectgaps=False,
+    line_width=3
+)
+
+# Displaying the earnings and inflation comparison chart
+with st.container(border=True):
+    st.plotly_chart(comparisonChart)
+
+# Explaining how to interpret the indexed comparison
+st.caption("Both indicators are indexed to January 2024 = 100 to compare their relative growth over time.")
+
+st.caption("The comparison ends at the earlier of the two latest reporting months to maintain a consistent reporting period.")
+
+st.caption("This comparison illustrates relative growth in earnings and consumer prices, rather than directly calculating inflation-adjusted wages.")
 
 st.divider()
 
