@@ -42,20 +42,41 @@ st.set_page_config(
     layout="wide"
 )
 
-# Creating a custom dashboard title using HTML and CSS
+# Creating a more professional dashboard heading
 st.html("""
-    <p style="text-align: center; color: #C6AA70; font-size: 12px; letter-spacing: 3px;">
-        AN ECONOMIC RESEARCH DASHBOARD
-    </p>
-    <h1 style="text-align: center; color: #C6AA70; font-family: Georgia, serif;">
-        The Labor Market's Vital Signs
-    </h1>
-    <p style="text-align: center; color: #F4EADB; font-style: italic; font-size: 16px;">
-        An interactive health check of the U.S. labor market using Bureau of Labor Statistics data.
-    </p>
-    <p style="text-align: center; color: #C6AA70;">
-        ────────── ◆ ──────────
-    </p>
+    <div style="text-align: center; padding: 10px 0 20px;">
+
+        <p style="color: #C6AA70; font-size: 18px;">
+            ───────────── ◆ ─────────────
+        </p>
+
+        <p style="color: #C6AA70; font-size: 13px; letter-spacing: 4px;">
+            AN ECONOMIC RESEARCH DASHBOARD
+        </p>
+
+        <h1 style="color: #C6AA70; font-family: Georgia, serif; font-size: 38px; line-height: 1.2;">
+            The Labor Market's
+            <br>
+            <span style="font-size: 52px;">Vital Signs</span>
+        </h1>
+
+        <p style="color: #F4EADB; font-family: Georgia, serif; font-style: italic; font-size: 20px;">
+            The job market: thriving, surviving, or just vibing?
+        </p>
+
+        <p style="color: #B8B8A6; font-size: 15px;">
+            An interactive health check of the U.S. labor market using Bureau of Labor Statistics data.
+        </p>
+
+        <p style="color: #C6AA70; font-size: 18px;">
+            ────────── ◆ ──────────
+        </p>
+
+        <p style="color: #B8B8A6; font-size: 12px; letter-spacing: 2px;">
+            EST. 2026 &nbsp; <span style="color: #C6AA70;">◆</span> &nbsp; DATA SINCE JAN. 2024
+        </p>
+
+    </div>
 """)
 
 # Loading the historical market data
