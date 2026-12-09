@@ -3,7 +3,7 @@ name: Update Labor Market Data
 on:
   workflow_dispatch:
   schedule:
-    - cron: '7,22,37,52 * * * *'
+    - cron: '17 7 * * *'
 
 jobs:
   update-data:
