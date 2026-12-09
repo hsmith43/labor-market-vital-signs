@@ -54,10 +54,10 @@ st.html("""
             AN ECONOMIC RESEARCH DASHBOARD
         </p>
 
-        <h1 style="color: #C6AA70; font-family: Georgia, serif; font-size: 38px; line-height: 1.2;">
+        <h1 style="color: #C6AA70; font-family: Georgia, serif; font-size: 44px; line-height: 1.2;">
             The Labor Market's
             <br>
-            <span style="font-size: 52px;">Vital Signs</span>
+            Vital Signs
         </h1>
 
         <p style="color: #F4EADB; font-family: Georgia, serif; font-style: italic; font-size: 20px;">
@@ -511,12 +511,17 @@ with st.expander("The Archives - Explore the Raw Data"):
 st.divider()
 
 st.html("""
-    <h2 style="text-align: center; color: #C6AA70; font-family: Georgia, serif;">
-        The Footnotes
-    </h2>
-    <p style="text-align: center; color: #B8B8A6; font-style: italic;">
-        A few considerations for the discerning reader.
-    </p>
+    <div style="text-align: center; padding: 10px 0 20px;">
+        <h2 style="color: #C6AA70; font-family: Georgia, serif; font-size: 34px;">
+            The Footnotes
+        </h2>
+        <p style="color: #B8B8A6; font-family: Georgia, serif; font-style: italic; font-size: 17px;">
+            A few considerations for the discerning reader.
+        </p>
+        <p style="color: #C6AA70;">
+            ───────────── ◆ ─────────────
+        </p>
+    </div>
 """)
 
 # Organizing the footnotes into two columns
@@ -525,41 +530,108 @@ footnoteCol1, footnoteCol2 = st.columns(2)
 # Explaining the data sources and collection process
 with footnoteCol1:
     st.html("""
-        <h4 style="color: #C6AA70;">Sources &amp; Methodology</h4>
-        <p style="color: #B8B8A6;">
-            <strong>01. Data provenance.</strong> All labor market data is sourced from the U.S. Bureau of Labor Statistics.
-        </p>
-        <p style="color: #B8B8A6;">
-            <strong>02. Data collection.</strong> Data is collected through the BLS Public Data API and updated monthly through an automated process.
-        </p>
+        <div style="padding: 0 20px;">
+            <h3 style="color: #C6AA70; font-family: Georgia, serif;">
+                I. Sources &amp; Methodology
+            </h3>
+
+            <p style="color: #C6AA70; font-size: 12px; letter-spacing: 2px;">
+                01 — DATA PROVENANCE
+            </p>
+            <p style="color: #F4EADB;">
+                All economic data is sourced from the U.S. Bureau of Labor Statistics.
+            </p>
+
+            <p style="color: #C6AA70; font-size: 12px; letter-spacing: 2px;">
+                02 — DATA COLLECTION
+            </p>
+            <p style="color: #F4EADB;">
+                Data is collected through the BLS Public Data API. The collection process is designed to run monthly.
+            </p>
+
+            <p style="color: #C6AA70; font-size: 12px; letter-spacing: 2px;">
+                03 — MISSING OBSERVATIONS
+            </p>
+            <p style="color: #F4EADB;">
+                Unavailable observations are preserved as gaps rather than replaced with estimated values.
+            </p>
+        </div>
     """)
 
 # Explaining important considerations when interpreting the data
 with footnoteCol2:
     st.html("""
-        <div style="border-left: 1px solid #C6AA70; padding-left: 16px;">
-            <h4 style="color: #C6AA70;">Interpretive Notes</h4>
-            <p style="color: #B8B8A6;">
-                <strong>03. Seasonal adjustments.</strong> All five indicators are adjusted to account for recurring seasonal patterns.
+        <div style="border-left: 1px solid #C6AA70; padding: 0 20px;">
+            <h3 style="color: #C6AA70; font-family: Georgia, serif;">
+                II. Interpretive Notes
+            </h3>
+
+            <p style="color: #C6AA70; font-size: 12px; letter-spacing: 2px;">
+                04 — SEASONAL ADJUSTMENTS
             </p>
-            <p style="color: #B8B8A6;">
-                <strong>04. Data revisions.</strong> Historical and preliminary figures are subject to revision.
+            <p style="color: #F4EADB;">
+                The reported indicators are adjusted to account for recurring seasonal patterns.
             </p>
-            <p style="color: #B8B8A6;">
-                <strong>05. Nominal earnings.</strong> Average hourly earnings are not adjusted for inflation.
+
+            <p style="color: #C6AA70; font-size: 12px; letter-spacing: 2px;">
+                05 — DATA REVISIONS
+            </p>
+            <p style="color: #F4EADB;">
+                Historical and preliminary figures are subject to revision by the Bureau of Labor Statistics.
+            </p>
+
+            <p style="color: #C6AA70; font-size: 12px; letter-spacing: 2px;">
+                06 — NOMINAL EARNINGS
+            </p>
+            <p style="color: #F4EADB;">
+                Average hourly earnings are reported in nominal dollars and are not adjusted for inflation.
             </p>
         </div>
     """)
 
-# Providing links to the original data sources
+# Providing resources for further exploration
 st.html("""
-    <div style="text-align: center; border-top: 1px solid #C6AA70; padding-top: 16px;">
+    <div style="text-align: center; padding: 25px 0 10px;">
+
+        <p style="color: #C6AA70;">
+            ────────── ◆ ──────────
+        </p>
+
+        <h3 style="color: #C6AA70; font-family: Georgia, serif;">
+            For the Curious Reader
+        </h3>
+
+        <p style="color: #B8B8A6; font-style: italic;">
+            Every good story deserves a little further reading.
+        </p>
+
         <a href="https://www.bls.gov/" target="_blank" style="color: #C6AA70; text-decoration: underline;">
             Bureau of Labor Statistics
         </a>
+
         <span style="color: #C6AA70; padding: 0 12px;">◆</span>
+
         <a href="https://www.bls.gov/developers/" target="_blank" style="color: #C6AA70; text-decoration: underline;">
             BLS Public Data API
         </a>
+
+        <span style="color: #C6AA70; padding: 0 12px;">◆</span>
+
+        <a href="https://github.com/hsmith43/labor-market-vital-signs" target="_blank" style="color: #C6AA70; text-decoration: underline;">
+            Project Repository
+        </a>
+
+    </div>
+""")
+
+# Closing the dashboard with an academic signature
+st.html("""
+    <div style="text-align: center; padding: 20px 0;">
+        <p style="color: #B8B8A6; font-size: 13px; letter-spacing: 1px;">
+            Hayley Smith &nbsp; · &nbsp; Econ 8320 &nbsp; · &nbsp; Fall 2026
+        </p>
+        <p style="color: #C6AA70; font-size: 20px;">
+            ◆
+        </p>
     </div>
 """)
