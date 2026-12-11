@@ -64,7 +64,7 @@ def styleChart(chart):
     )
 
     chart.update_yaxes(
-        showgrid=True
+        showgrid=True,
         gridcolor+"#34483B",
         zeroline=False
     )
