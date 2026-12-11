@@ -62,7 +62,12 @@ def styleChart(chart):
         showline=True,
         linecolor="#766644",
         automargin=True,
-        title_standoff=15
+        title_standoff=15,
+        title_fint=dict(
+            family="Georgia",
+            size=16,
+            color="#C6AA70"
+        )
     )
 
     chart.update_yaxes(
@@ -70,7 +75,12 @@ def styleChart(chart):
         gridcolor="#34483B",
         zeroline=False,
         automargin=True,
-        title_standoff=15
+        title_standoff=15,
+        title_font=dict(
+            family="Georgia",
+            size=16,
+            color="#C6AA70"
+        )
     )
 
 # Configuring the dashboard layout
@@ -321,8 +331,63 @@ unemploymentChart.update_traces(
 # Applying the shared chart styling
 styleChart(unemploymentChart)
 
+# Highlighting the most recent available unemployment observation
+latestUnemployment = unemploymentData.dropna(subset=["Value"]).iloc[-1]
+
+unemploymentChart.add_annotation(
+    x=latestUnemployment["Date"],
+    y=latestUnemployment["Value"],
+    text=format(latestUnemployment["Value"], ".1f") + "%",
+    showarrow=False,
+    yshift=18,
+    font=dict(
+        family="Georgia",
+        size=14,
+        color="#C6AA70"
+    ),
+    bgcolor="#1B3026",
+    bordercolor="#C6AA70",
+    borderpad=4
+)
+
+# Adding a guiding question to the unemployment chart for those who don't have an economics background
+unemploymentChart.update_layout(
+    title_subtitle=dict(
+        text="What does unemployment tell us about the health of the labor market?",
+        font=dict(
+            family="Georgia",
+            size=14,
+            color="#F4EADB"
+        )
+    )
+)
+
 with chartCol1.container(border=True):
+    st.html("""
+        <p style="text-align: center; color: #C6AA70;
+                  font-size: 11px; letter-spacing: 2px;">
+            FIGURE 01 &nbsp; ◆ &nbsp; UNEMPLOYMENT
+        </p>
+    """)
     st.plotly_chart(unemploymentChart, theme=None)
+
+    # Helping readers interpret the unemployment rate
+    st.html("""
+        <div style="border-left: 2px solid #C6AA70;
+                    padding: 8px 15px;">
+            <p style="color: #C6AA70; font-family: Georgia, serif;
+                      font-size: 16px;">
+                <strong>◆ Between the Lines</strong>
+            </p>
+            <p style="color: #F4EADB; font-size: 14px;">
+                A declining unemployment rate can suggest improving labor
+                market conditions, but it doesn't necessarily mean more
+                people are finding jobs. Unemployment can also decline
+                when people stop looking for work. Consider this indicator
+                alongside the labor force participation rate.
+            </p>
+        </div>
+    """)
 
 # Preparing historical labor force participation data for visualization
 participationHistory = df[df["Indicator"] == "Labor Force Participation Rate"]
