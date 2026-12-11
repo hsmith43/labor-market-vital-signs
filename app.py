@@ -63,7 +63,7 @@ def styleChart(chart):
         linecolor="#766644",
         automargin=True,
         title_standoff=15,
-        title_fint=dict(
+        title_font=dict(
             family="Georgia",
             size=16,
             color="#C6AA70"
