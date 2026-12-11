@@ -54,19 +54,23 @@ def styleChart(chart):
             ),
             x=0.5
         ),
-        margin=dict(l=20, r=20, t=65, b=30)
+        margin=dict(l=80, r=35, t=75, b=60)
     )
 
     chart.update_xaxes(
         showgrid=False,
         showline=True,
-        linecolor="#766644"
+        linecolor="#766644",
+        automargin=True,
+        title_standoff=15
     )
 
     chart.update_yaxes(
         showgrid=True,
         gridcolor="#34483B",
-        zeroline=False
+        zeroline=False,
+        automargin=True,
+        title_standoff=15
     )
 
 # Configuring the dashboard layout
