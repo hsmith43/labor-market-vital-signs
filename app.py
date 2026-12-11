@@ -332,7 +332,7 @@ unemploymentChart.update_traces(
 styleChart(unemploymentChart)
 
 # Highlighting the most recent available unemployment observation
-latestUnemployment = unemploymentData.dropna(subset=["Value"]).iloc[-1]
+latestUnemployment = unemploymentHistory.dropna(subset=["Value"]).iloc[-1]
 
 unemploymentChart.add_annotation(
     x=latestUnemployment["Date"],
