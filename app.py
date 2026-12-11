@@ -36,6 +36,39 @@ def formatValue(value, numberFormat, prefix, suffix):
     else:
         return prefix + format(value, numberFormat) + suffix
 
+# Creating a consistent visual style for the dashboard charts
+def styleChart(chart):
+    chart.update_layout(
+        paper_bgcolor="#081710",
+        plot_bgcolor="#102219",
+        font=dict(
+            family="Arial",
+            color="#F4EADB",
+            size=12
+        ),
+        title=dict(
+            font=dict(
+                family="Georgia",
+                color="#C6AA70",
+                size=22
+            ),
+            x=0.5
+        ),
+        margin=dict(l=20, r=20, t=65, b=30)
+    )
+
+    chart.update_xaxes(
+        showgrid=False,
+        showline=True,
+        linecolor="#766644"
+    )
+
+    chart.update_yaxes(
+        showgrid=True
+        gridcolor+"#34483B",
+        zeroline=False
+    )
+
 # Configuring the dashboard layout
 st.set_page_config(
     page_title="The Labor Market's Vital Signs",
@@ -281,8 +314,11 @@ unemploymentChart.update_traces(
     line_width=3
 )
 
+# Applying the shared chart styling
+styleChart(unemploymentChart)
+
 with chartCol1.container(border=True):
-    st.plotly_chart(unemploymentChart)
+    st.plotly_chart(unemploymentChart, theme=None)
 
 # Preparing historical labor force participation data for visualization
 participationHistory = df[df["Indicator"] == "Labor Force Participation Rate"]
