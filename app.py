@@ -52,9 +52,12 @@ def styleChart(chart):
                 color="#C6AA70",
                 size=22
             ),
-            x=0.5
+            x=0.5,
+            y=0.98,
+            yancho="top",
+            pad=dict(b=15)
         ),
-        margin=dict(l=80, r=35, t=75, b=60)
+        margin=dict(l=80, r=35, t=85, b=60)
     )
 
     chart.update_xaxes(
@@ -120,7 +123,7 @@ st.html("""
         </p>
 
         <p style="color: #B8B8A6; font-size: 12px; letter-spacing: 2px;">
-            EST. 2019 &nbsp; <span style="color: #C6AA70;">◆</span> &nbsp; DATA SINCE JAN. 2019
+            EST. 2026 &nbsp; <span style="color: #C6AA70;">◆</span> &nbsp; DATA SINCE JAN. 2019
         </p>
 
     </div>
@@ -339,15 +342,15 @@ unemploymentChart.add_annotation(
     y=latestUnemployment["Value"],
     text=format(latestUnemployment["Value"], ".1f") + "%",
     showarrow=False,
-    yshift=18,
+    yshift=25,
     font=dict(
         family="Georgia",
-        size=14,
+        size=16,
         color="#C6AA70"
     ),
     bgcolor="#1B3026",
     bordercolor="#C6AA70",
-    borderpad=4
+    borderpad=6
 )
 
 # Adding a guiding question to the unemployment chart for those who don't have an economics background
@@ -365,7 +368,8 @@ unemploymentChart.update_layout(
 with chartCol1.container(border=True):
     st.html("""
         <p style="text-align: center; color: #C6AA70;
-                  font-size: 11px; letter-spacing: 2px;">
+                  font-size: 11px; letter-spacing: 2px;
+                  margin: 0;">
             FIGURE 01 &nbsp; ◆ &nbsp; UNEMPLOYMENT
         </p>
     """)
@@ -376,10 +380,11 @@ with chartCol1.container(border=True):
         <div style="border-left: 2px solid #C6AA70;
                     padding: 8px 15px;">
             <p style="color: #C6AA70; font-family: Georgia, serif;
-                      font-size: 16px;">
+                      font-size: 16px; margin: 0 0 8px;">
                 <strong>◆ Between the Lines</strong>
             </p>
-            <p style="color: #F4EADB; font-size: 14px;">
+            <p style="color: #F4EADB; font-size: 14px;
+                      margin: 0; line-height: 1.6;">
                 A declining unemployment rate can suggest improving labor
                 market conditions, but it doesn't necessarily mean more
                 people are finding jobs. Unemployment can also decline
