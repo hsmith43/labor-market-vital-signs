@@ -17,7 +17,7 @@ url = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
 # Request historical Consumer Price Index data
 parameters = {
     "seriesid": list(series.values()),
-    "startyear": "2024",
+    "startyear": "2019",
     "endyear": str(datetime.now().year),
     "registrationkey": apiKey
 }
