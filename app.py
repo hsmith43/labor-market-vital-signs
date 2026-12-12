@@ -413,8 +413,27 @@ participationChart.update_traces(
     line_width=3
 )
 
-with chartCol2.container(border=True):
-    st.plotly_chart(participationChart)
+# Applying the shared chart style
+styleChart(participationChart)
+
+# Highlighting the most recent available participation observation
+latestParticipation = participationHistory.dropna(subset=["Value"]).iloc[-1]
+
+participationChart.add_annotation(
+    x=latestParticipation["Date"],
+    y=latestParticipation["Value"],
+    test=format(latestParticipation["Value"], ".1f") + "%",
+    showarrow=Flase,
+    yshift=25,
+    font=dict(
+        family="Georgia",
+        size=16,
+        color="#C6AA70",
+    ),
+    bgcolor="#1B3026",
+    bordercolor="C6AA70",
+    borderpad=6
+)
 
 # Preparing historical employment population ratio data for visualization
 employmentRatioHistory = df[df["Indicator"] == "Employment Population Ratio"]
@@ -435,8 +454,27 @@ employmentRatioChart.update_traces(
     line_width=3
 )
 
-with chartCol1.container(border=True):
-    st.plotly_chart(employmentRatioChart)
+# Applying the shared chart styling
+styleChart(employmentRatioChart)
+
+# Highlighting the most recent available employment ratio observation
+latestEmploymentRatio = employmentRatioHistory.dropna(subset=["Value"]).iloc[-1]
+
+employmentRatioChart.add_annotation(
+    x=latestEmploymentRatio["Date"],
+    y=latestEmploymentRatio["Value"],
+    text=format(latestEmploymentRatio["Value"], ".1f") + "%",
+    showarrow=False,
+    yshift=25,
+    font=dict(
+        family="Georgia",
+        size=16,
+        color="#C6AA70"
+    ),
+    bgcolor="#1B3026",
+    bordercolor="#C6AA70",
+    borderpad=6
+)
 
 # Preparing historical average hourly earnings data for visualization
 earningsHistory = df[df["Indicator"] == "Average Hourly Earnings"]
