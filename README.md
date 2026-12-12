@@ -46,7 +46,7 @@ Additional information about data sources, methodology, seasonal adjustments, re
 
 ## Data Sources & Indicators
 
-All economic data used in this project is collected through the [Bureau of Labor Statistics Public API](https://www.bls.gov/developers/). Historical data begins in January 2024 and extends through the most recent available reporting periods.
+All economic data used in this project is collected through the [Bureau of Labor Statistics Public API](https://www.bls.gov/developers/). Historical data begins in January 2019 and extends through the most recent available reporting periods.
 
 The dashboard uses seasonally adjusted data to help distinguish broader economic trends from recurring seasonal patterns.
 
@@ -107,7 +107,7 @@ The project uses Python to collect, process, validate, and store economic data r
 
 ### Data Collection
 
-- Requests historical monthly data beginning in January 2024.
+- Requests historical monthly data beginning in January 2019.
 - Retrieves data using the BLS Public API and a registered API key.
 - Checks API responses for errors before processing the returned data.
 
@@ -126,7 +126,7 @@ The dashboard reads the stored CSV files rather than requesting new data from th
 
 Month-to-month changes are calculated by comparing the two most recent reporting months. Changes in percentage-based indicators are expressed in percentage points, while changes in earnings and employment are expressed in dollars and jobs, respectively.
 
-For the earnings and inflation comparison, both series are indexed to a common starting value of 100 in January 2024. This allows their relative growth to be compared despite differences in their original units of measurement.
+For the earnings and inflation comparison, both series are indexed to a common starting value of 100 in January 2019. This allows their relative growth to be compared despite differences in their original units of measurement.
 
 The indexed comparison uses the latest shared reporting period to ensure consistency between the two series.
 
@@ -184,7 +184,7 @@ To retrieve updated data independently, obtain a registered BLS API key and conf
 
 Although the dashboard provides a broad overview of labor market conditions, several considerations should be kept in mind when interpreting the data.
 
-- **Historical Coverage:** The project uses historical data beginning in January 2024. Longer-term economic trends and previous economic cycles are outside the current scope of the dashboard.
+- **Historical Coverage:** The project uses historical data beginning in January 2019. Longer-term economic trends and previous economic cycles are outside the current scope of the dashboard.
 - **Missing Observations:** Unavailable observations, including those associated with the October 2025 federal government shutdown, are preserved as missing values rather than estimated or interpolated.
 - **Preliminary Data and Revisions:** Recently published figures may be preliminary and are subject to revision by the Bureau of Labor Statistics.
 - **Reporting Periods:** Different economic indicators and industries may have different publication schedules. The core data collection script requires consistent reporting periods across its five indicators, which may temporarily delay updates when reporting periods differ.
