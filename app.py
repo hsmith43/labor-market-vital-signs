@@ -120,7 +120,7 @@ st.html("""
         </p>
 
         <p style="color: #B8B8A6; font-size: 12px; letter-spacing: 2px;">
-            EST. 2026 &nbsp; <span style="color: #C6AA70;">◆</span> &nbsp; DATA SINCE JAN. 2024
+            EST. 2019 &nbsp; <span style="color: #C6AA70;">◆</span> &nbsp; DATA SINCE JAN. 2019
         </p>
 
     </div>
@@ -553,9 +553,9 @@ else:
 comparisonEarnings = comparisonEarnings[comparisonEarnings["Date"] <= comparisonEndDate]
 comparisonInflation = comparisonInflation[comparisonInflation["Date"] <= comparisonEndDate]
 
-# Identifying the January 2024 baseline values
-earningsBaseline = comparisonEarnings[comparisonEarnings["Date"] == "2024-01-01"]["Value"].iloc[0]
-inflationBaseline = comparisonInflation[comparisonInflation["Date"] == "2024-01-01"]["Value"].iloc[0]
+# Identifying the January 2019 baseline values
+earningsBaseline = comparisonEarnings[comparisonEarnings["Date"] == "2019-01-01"]["Value"].iloc[0]
+inflationBaseline = comparisonInflation[comparisonInflation["Date"] == "2019-01-01"]["Value"].iloc[0]
 
 # Rebasing earnings and consumer prices to a common starting value of 100
 comparisonEarnings["Indexed Value"] = (comparisonEarnings["Value"] / earningsBaseline) * 100
@@ -583,7 +583,7 @@ comparisonChart = px.line(
     },
     title="Hourly Earnings vs. Consumer Prices",
     labels={
-        "Indexed Value": "Index (January 2024 = 100)",
+        "Indexed Value": "Index (January 2019 = 100)",
         "Indicator": "Indicator"
     },
     markers=True
@@ -600,7 +600,7 @@ with st.container(border=True):
     st.plotly_chart(comparisonChart)
 
 # Explaining how to interpret the indexed comparison
-st.caption("Both indicators are indexed to January 2024 = 100 to compare their relative growth over time.")
+st.caption("Both indicators are indexed to January 2019 = 100 to compare their relative growth over time.")
 
 st.caption("The comparison ends at the earlier of the two latest reporting months to maintain a consistent reporting period.")
 
