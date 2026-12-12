@@ -54,7 +54,7 @@ def styleChart(chart):
             ),
             x=0.5,
             y=0.98,
-            yancho="top",
+            yanchor="top",
             pad=dict(b=15)
         ),
         margin=dict(l=80, r=35, t=85, b=60)
