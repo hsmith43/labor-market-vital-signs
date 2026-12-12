@@ -577,8 +577,70 @@ earningsChart.update_traces(
     line_width=3
 )
 
+
+# Applying the shared chart styling
+styleChart(earningsChart)
+
+# Highlighting the most recent available earnings observation
+latestEarnings = earningsHistory.dropna(subset=["Value"]).iloc[-1]
+
+earningsChart.add_annotation(
+    x=latestEarnings["Date"],
+    y=latestEarnings["Value"],
+    text="$" + format(latestEarnings["Value"], ".2f"),
+    showarrow=False,
+    yshift=25,
+    font=dict(
+        family="Georgia",
+        size=16,
+        color="#C6AA70"
+    ),
+    bgcolor="#1B3026",
+    bordercolor="#C6AA70",
+    borderpad=6
+)
+
+# Adding a guiding question to the earnings chart
+earningsChart.update_layout(
+    title_subtitle=dict(
+        text="How have workers' average hourly earnings changed over time?",
+        font=dict(
+            family="Georgia",
+            size=14,
+            color="#F4EADB"
+        )
+    )
+)
+
 with st.container(border=True):
-    st.plotly_chart(earningsChart)
+    st.html("""
+        <p style="text-align: center; color: #C6AA70;
+                  font-size: 11px; letter-spacing: 2px;
+                  margin: 0;">
+            FIGURE 05 &nbsp; ◆ &nbsp; AVERAGE HOURLY EARNINGS
+        </p>
+    """)
+    st.plotly_chart(earningsChart, theme=None)
+
+    # Helping readers interpret average hourly earnings
+    st.html("""
+        <div style="border-left: 2px solid #C6AA70;
+                    padding: 8px 15px;">
+            <p style="color: #C6AA70; font-family: Georgia, serif;
+                      font-size: 16px; margin: 0 0 8px;">
+                <strong>◆ Between the Lines</strong>
+            </p>
+            <p style="color: #F4EADB; font-size: 14px;
+                      margin: 0; line-height: 1.6;">
+                Rising average hourly earnings do not necessarily mean
+                every worker is receiving a raise. The spike in 2020
+                partly reflects changes in workforce composition as
+                many lower-paid workers lost their jobs. Earnings
+                growth should also be considered alongside inflation
+                to better understand purchasing power.
+            </p>
+        </div>
+    """)
 
 # Preparing historical total nonfarm employment data for visualization
 employmentHistory = df[df["Indicator"] == "Total Nonfarm Employment"].copy()
@@ -602,8 +664,70 @@ employmentChart.update_traces(
     line_width=3
 )
 
+
+# Applying the shared chart styling
+styleChart(employmentChart)
+
+# Highlighting the most recent available employment observation
+latestEmployment = employmentHistory.dropna(subset=["Value"]).iloc[-1]
+
+employmentChart.add_annotation(
+    x=latestEmployment["Date"],
+    y=latestEmployment["Value"],
+    text=format(latestEmployment["Value"], ".2f") + "M",
+    showarrow=False,
+    yshift=25,
+    font=dict(
+        family="Georgia",
+        size=16,
+        color="#C6AA70"
+    ),
+    bgcolor="#1B3026",
+    bordercolor="#C6AA70",
+    borderpad=6
+)
+
+# Adding a guiding question to the employment chart
+employmentChart.update_layout(
+    title_subtitle=dict(
+        text="How has the number of payroll jobs changed over time?",
+        font=dict(
+            family="Georgia",
+            size=14,
+            color="#F4EADB"
+        )
+    )
+)
+
 with chartCol2.container(border=True):
-    st.plotly_chart(employmentChart)
+    st.html("""
+        <p style="text-align: center; color: #C6AA70;
+                  font-size: 11px; letter-spacing: 2px;
+                  margin: 0;">
+            FIGURE 04 &nbsp; ◆ &nbsp; NONFARM EMPLOYMENT
+        </p>
+    """)
+    st.plotly_chart(employmentChart, theme=None)
+
+    # Helping readers interpret total nonfarm employment
+    st.html("""
+        <div style="border-left: 2px solid #C6AA70;
+                    padding: 8px 15px;">
+            <p style="color: #C6AA70; font-family: Georgia, serif;
+                      font-size: 16px; margin: 0 0 8px;">
+                <strong>◆ Between the Lines</strong>
+            </p>
+            <p style="color: #F4EADB; font-size: 14px;
+                      margin: 0; line-height: 1.6;">
+                Nonfarm employment measures payroll jobs rather than
+                individual workers. The sharp decline in 2020
+                illustrates the scale of pandemic-related job losses,
+                while the subsequent recovery shows how employment
+                levels have rebuilt over time.
+            </p>
+        </div>
+    """)
+
 
 st.divider()
 
