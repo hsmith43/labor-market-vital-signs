@@ -244,25 +244,6 @@ col3.metric(
     help="The percentage of eligible people age 16 or older who are currently employed."
 )
 
-# Retrieving the latest average hourly earnings
-earnings = latestData[latestData["Indicator"] == "Average Hourly Earnings"]
-
-# Retrieving the previous average hourly earnings
-previousEarnings = previousData[previousData["Indicator"] == "Average Hourly Earnings"]
-
-# Calculating the month-to-month change
-earningsChange = earnings["Value"].iloc[0] - previousEarnings["Value"].iloc[0]
-
-col4.metric(
-    "Average Hourly Earnings",
-    formatValue(earnings["Value"].iloc[0], ".2f", "$", ""),
-    delta=formatChange(earningsChange, ".2f", " USD"),
-    delta_color=changeColor(earningsChange, "normal"),
-    delta_arrow=changeArrow(earningsChange),
-    border=True,
-    help="The average amount earned per hour by employees in the private sector, before taxes and deductions."
-)
-
 # Retrieving the latest total nonfarm employment
 employment = latestData[latestData["Indicator"] == "Total Nonfarm Employment"]
 
@@ -272,7 +253,7 @@ previousEmployment = previousData[previousData["Indicator"] == "Total Nonfarm Em
 # Calculating the month-to-month change in jobs
 employmentChange = (employment["Value"].iloc[0] - previousEmployment["Value"].iloc[0]) * 1000
 
-col5.metric(
+col4.metric(
     "Total Nonfarm Employment",
     formatValue(employment["Value"].iloc[0] / 1000, ".2f", "", "M"),
     delta=formatChange(employmentChange, ",.0f", " jobs"),
@@ -280,6 +261,25 @@ col5.metric(
     delta_arrow=changeArrow(employmentChange),
     border=True,
     help="The total number of payroll jobs across most U.S. industries, excluding farm workers and certain other groups."
+)
+
+# Retrieving the latest average hourly earnings
+earnings = latestData[latestData["Indicator"] == "Average Hourly Earnings"]
+
+# Retrieving the previous average hourly earnings
+previousEarnings = previousData[previousData["Indicator"] == "Average Hourly Earnings"]
+
+# Calculating the month-to-month change
+earningsChange = earnings["Value"].iloc[0] - previousEarnings["Value"].iloc[0]
+
+col5.metric(
+    "Average Hourly Earnings",
+    formatValue(earnings["Value"].iloc[0], ".2f", "$", ""),
+    delta=formatChange(earningsChange, ".2f", " USD"),
+    delta_color=changeColor(earningsChange, "normal"),
+    delta_arrow=changeArrow(earningsChange),
+    border=True,
+    help="The average amount earned per hour by employees in the private sector, before taxes and deductions."
 )
 
 # Explaining the month-to-month indicator changes
@@ -385,11 +385,10 @@ with chartCol1.container(border=True):
             </p>
             <p style="color: #F4EADB; font-size: 14px;
                       margin: 0; line-height: 1.6;">
-                A declining unemployment rate can suggest improving labor
-                market conditions, but it doesn't necessarily mean more
-                people are finding jobs. Unemployment can also decline
-                when people stop looking for work. Consider this indicator
-                alongside the labor force participation rate.
+                A declining unemployment rate doesn't always mean more
+                people are finding jobs. It can also decline when people
+                stop looking for work. Consider this indicator alongside
+                the labor force participation rate.
             </p>
         </div>
     """)
