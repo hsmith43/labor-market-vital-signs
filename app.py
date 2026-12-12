@@ -422,7 +422,7 @@ latestParticipation = participationHistory.dropna(subset=["Value"]).iloc[-1]
 participationChart.add_annotation(
     x=latestParticipation["Date"],
     y=latestParticipation["Value"],
-    test=format(latestParticipation["Value"], ".1f") + "%",
+    text=format(latestParticipation["Value"], ".1f") + "%",
     showarrow=False,
     yshift=25,
     font=dict(
@@ -434,6 +434,47 @@ participationChart.add_annotation(
     bordercolor="#C6AA70",
     borderpad=6
 )
+
+# Adding a guiding question to the participation chart
+participationChart.update_layout(
+    title_subtitle=dict(
+        text="How many people are working or actively looking for work?",
+        font=dict(
+            family="Georgia",
+            size=14,
+            color="#F4EADB"
+        )
+    )
+)
+
+with chartCol2.container(border=True):
+    st.html("""
+        <p style="text-align: center; color: #C6AA70;
+                  font-size: 11px; letter-spacing: 2px;
+                  margin: 0;">
+            FIGURE 02 &nbsp; ◆ &nbsp; LABOR FORCE PARTICIPATION
+        </p>
+    """)
+    st.plotly_chart(participationChart, theme=None)
+
+    # Helping readers interpret the labor force participation rate
+    st.html("""
+        <div style="border-left: 2px solid #C6AA70;
+                    padding: 8px 15px;">
+            <p style="color: #C6AA70; font-family: Georgia, serif;
+                      font-size: 16px; margin: 0 0 8px;">
+                <strong>◆ Between the Lines</strong>
+            </p>
+            <p style="color: #F4EADB; font-size: 14px;
+                      margin: 0; line-height: 1.6;">
+                Labor force participation reflects the share of the
+                eligible population that is working or actively seeking
+                employment. A declining rate may reflect retirement,
+                caregiving responsibilities, or discouraged workers.
+                Lower unemployment does not always mean higher participation.
+            </p>
+        </div>
+    """)
 
 # Preparing historical employment population ratio data for visualization
 employmentRatioHistory = df[df["Indicator"] == "Employment Population Ratio"]
@@ -475,6 +516,47 @@ employmentRatioChart.add_annotation(
     bordercolor="#C6AA70",
     borderpad=6
 )
+
+# Adding a guiding question to the employment population ratio chart
+employmentRatioChart.update_layout(
+    title_subtitle=dict(
+        text="What share of the population is actually employed?",
+        font=dict(
+            family="Georgia",
+            size=14,
+            color="#F4EADB"
+        )
+    )
+)
+
+with chartCol1.container(border=True):
+    st.html("""
+        <p style="text-align: center; color: #C6AA70;
+                  font-size: 11px; letter-spacing: 2px;
+                  margin: 0;">
+            FIGURE 03 &nbsp; ◆ &nbsp; EMPLOYMENT POPULATION RATIO
+        </p>
+    """)
+    st.plotly_chart(employmentRatioChart, theme=None)
+
+    # Helping readers interpret the employment population ratio
+    st.html("""
+        <div style="border-left: 2px solid #C6AA70;
+                    padding: 8px 15px;">
+            <p style="color: #C6AA70; font-family: Georgia, serif;
+                      font-size: 16px; margin: 0 0 8px;">
+                <strong>◆ Between the Lines</strong>
+            </p>
+            <p style="color: #F4EADB; font-size: 14px;
+                      margin: 0; line-height: 1.6;">
+                Unlike the unemployment rate, this indicator includes
+                people outside the labor force in its denominator.
+                It helps reveal how broadly employment is distributed
+                across the eligible population. The sharp decline in
+                2020 illustrates the pandemic's disruption to employment.
+            </p>
+        </div>
+    """)
 
 # Preparing historical average hourly earnings data for visualization
 earningsHistory = df[df["Indicator"] == "Average Hourly Earnings"]
