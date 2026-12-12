@@ -218,6 +218,7 @@ This project builds upon programming, data analysis, and visualization technique
 - [pandas API Reference](https://pandas.pydata.org/docs/reference/index.html)
 - [pandas Missing Data Documentation](https://pandas.pydata.org/docs/user_guide/missing_data.html)
 - [pandas DataFrame Concatenation](https://pandas.pydata.org/docs/reference/api/pandas.concat.html)
+- [pandas DataFrame Drop Missing Values](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.dropna.html)
 
 ### Dashboard Development
 
@@ -232,6 +233,11 @@ This project builds upon programming, data analysis, and visualization technique
 - [Plotly Discrete Colors](https://plotly.com/python/discrete-color/)
 - [Plotly Creating and Updating Figures](https://plotly.com/python/creating-and-updating-figures/)
 - [Plotly Legends](https://plotly.com/python/legend/)
+- [Plotly Figure Reference](https://plotly.com/python/reference/)
+- [Plotly Text and Annotations](https://plotly.com/python/text-and-annotations/)
+- [Plotly Axes](https://plotly.com/python/axes/)
+- [Streamlit Plotly Charts](https://docs.streamlit.io/develop/api-reference/charts/st.plotly_chart)
+- [Streamlit HTML](https://docs.streamlit.io/develop/api-reference/text/st.html)
 
 ### Visual Design
 
