@@ -431,7 +431,7 @@ participationChart.add_annotation(
         color="#C6AA70",
     ),
     bgcolor="#1B3026",
-    bordercolor="C6AA70",
+    bordercolor="#C6AA70",
     borderpad=6
 )
 
