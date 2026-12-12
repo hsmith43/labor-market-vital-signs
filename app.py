@@ -423,7 +423,7 @@ participationChart.add_annotation(
     x=latestParticipation["Date"],
     y=latestParticipation["Value"],
     test=format(latestParticipation["Value"], ".1f") + "%",
-    showarrow=Flase,
+    showarrow=False,
     yshift=25,
     font=dict(
         family="Georgia",
