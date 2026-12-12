@@ -21,7 +21,7 @@ url = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
 # Request all five indicators together
 parameters = {
     "seriesid": list(series.values()),
-    "startyear": "2024",
+    "startyear": "2019",
     "endyear": str(datetime.now().year),
     "registrationkey": apiKey
 }
