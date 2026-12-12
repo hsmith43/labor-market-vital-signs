@@ -769,9 +769,53 @@ industryChart.update_traces(
     selector={"name": "Total Private Sector"}
 )
 
+
+# Applying the shared chart styling
+styleChart(industryChart)
+
+# Adding a guiding question to the industry earnings chart
+industryChart.update_layout(
+    title_subtitle=dict(
+        text="Does the national earnings average tell the whole story?",
+        font=dict(
+            family="Georgia",
+            size=14,
+            color="#F4EADB"
+        )
+    )
+)
+
 # Displaying the industry earnings chart
 with st.container(border=True):
-    st.plotly_chart(industryChart)
+    st.html("""
+        <p style="text-align: center; color: #C6AA70;
+                  font-size: 11px; letter-spacing: 2px;
+                  margin: 0;">
+            FIGURE 06 &nbsp; ◆ &nbsp; INDUSTRY EARNINGS
+        </p>
+    """)
+    st.plotly_chart(industryChart, theme=None)
+
+    # Helping readers interpret differences in industry earnings
+    st.html("""
+        <div style="border-left: 2px solid #C6AA70;
+                    padding: 8px 15px;">
+            <p style="color: #C6AA70; font-family: Georgia, serif;
+                      font-size: 16px; margin: 0 0 8px;">
+                <strong>◆ Between the Lines</strong>
+            </p>
+            <p style="color: #F4EADB; font-size: 14px;
+                      margin: 0; line-height: 1.6;">
+                The national private-sector average doesn't tell the
+                whole story. Workers in different industries may
+                experience economic growth very differently.
+                Comparing earnings across industries helps us see
+                how much those experiences can differ, even when
+                the national average is increasing.
+            </p>
+        </div>
+    """)
+
 
 # Explaining considerations when comparing industry earnings
 st.caption("Reporting dates may vary by industry. Hover over individual data points to view the corresponding reporting month.")
@@ -844,9 +888,52 @@ comparisonChart.update_traces(
     line_width=3
 )
 
+
+# Applying the shared chart styling
+styleChart(comparisonChart)
+
+# Adding a guiding question to the earnings and inflation comparison
+comparisonChart.update_layout(
+    title_subtitle=dict(
+        text="Are workers earning more, or can they actually afford more?",
+        font=dict(
+            family="Georgia",
+            size=14,
+            color="#F4EADB"
+        )
+    )
+)
+
 # Displaying the earnings and inflation comparison chart
 with st.container(border=True):
-    st.plotly_chart(comparisonChart)
+    st.html("""
+        <p style="text-align: center; color: #C6AA70;
+                  font-size: 11px; letter-spacing: 2px;
+                  margin: 0;">
+            FIGURE 07 &nbsp; ◆ &nbsp; EARNINGS AND INFLATION
+        </p>
+    """)
+    st.plotly_chart(comparisonChart, theme=None)
+
+    # Helping readers interpret earnings growth alongside inflation
+    st.html("""
+        <div style="border-left: 2px solid #C6AA70;
+                    padding: 8px 15px;">
+            <p style="color: #C6AA70; font-family: Georgia, serif;
+                      font-size: 16px; margin: 0 0 8px;">
+                <strong>◆ Between the Lines</strong>
+            </p>
+            <p style="color: #F4EADB; font-size: 14px;
+                      margin: 0; line-height: 1.6;">
+                Higher earnings do not automatically translate into
+                greater purchasing power. When earnings grow faster
+                than consumer prices, average purchasing power may
+                improve. However, individual experiences can vary
+                depending on wage growth, spending habits, and the
+                cost of essential goods and services.
+            </p>
+        </div>
+    """)
 
 # Explaining how to interpret the indexed comparison
 st.caption("Both indicators are indexed to January 2019 = 100 to compare their relative growth over time.")
