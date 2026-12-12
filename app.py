@@ -952,14 +952,14 @@ with st.expander("The Archives - Explore the Raw Data"):
 st.divider()
 
 st.html("""
-    <div style="text-align: center; padding: 10px 0 20px;">
+    <div style="text-align: center; padding: 5px 0;">
         <h2 style="color: #C6AA70; font-family: Georgia, serif; font-size: 34px;">
             The Footnotes
         </h2>
         <p style="color: #B8B8A6; font-family: Georgia, serif; font-style: italic; font-size: 17px;">
             A few considerations for the discerning reader.
         </p>
-        <p style="color: #C6AA70;">
+        <p style="color: #C6AA70; margin: 0;">
             ───────────── ◆ ─────────────
         </p>
     </div>
@@ -971,7 +971,7 @@ footnoteCol1, footnoteCol2 = st.columns(2)
 # Explaining the data sources and collection process
 with footnoteCol1:
     st.html("""
-        <div style="padding: 0 20px;">
+        <div style="padding: 0 20px; max-width: 650px; margin-left: auto;">
             <h3 style="color: #C6AA70; font-family: Georgia, serif;">
                 I. Sources &amp; Methodology
             </h3>
@@ -1002,7 +1002,7 @@ with footnoteCol1:
 # Explaining important considerations when interpreting the data
 with footnoteCol2:
     st.html("""
-        <div style="border-left: 1px solid #C6AA70; padding: 0 20px;">
+        <div style="border-left: 1px solid #C6AA70; padding: 0 20px; max-width: 650px;">
             <h3 style="color: #C6AA70; font-family: Georgia, serif;">
                 II. Interpretive Notes
             </h3>
@@ -1032,9 +1032,9 @@ with footnoteCol2:
 
 # Providing resources for further exploration
 st.html("""
-    <div style="text-align: center; padding: 25px 0 10px;">
+    <div style="text-align: center; padding: 5px 0;">
 
-        <p style="color: #C6AA70;">
+        <p style="color: #C6AA70; margin: 0;">
             ────────── ◆ ──────────
         </p>
 
@@ -1067,11 +1067,11 @@ st.html("""
 
 # Closing the dashboard with an academic signature
 st.html("""
-    <div style="text-align: center; padding: 20px 0;">
-        <p style="color: #B8B8A6; font-size: 13px; letter-spacing: 1px;">
+    <div style="text-align: center; padding: 5px 0;">
+        <p style="color: #B8B8A6; font-size: 13px; letter-spacing: 1px; margin: 0 0 8px;">
             Hayley Smith &nbsp; · &nbsp; Econ 8320 &nbsp; · &nbsp; Fall 2026
         </p>
-        <p style="color: #C6AA70; font-size: 20px;">
+        <p style="color: #C6AA70; font-size: 20px; margin: 0;">
             ◆
         </p>
     </div>
